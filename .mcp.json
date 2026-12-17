@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "UnityMCP": {
+      "type": "stdio",
+      "command": "C:\\Users\\yakup\\.local\\bin\\uvx.exe",
+      "args": [
+        "--offline",
+        "--prerelease",
+        "explicit",
+        "--from",
+        "mcpforunityserver>=0.0.0a0",
+        "mcp-for-unity"
+      ],
+      "env": {}
+    }
+  }
+}
