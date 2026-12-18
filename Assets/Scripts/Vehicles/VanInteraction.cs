@@ -1,3 +1,4 @@
+using UnfitExpress.Cargo;
 using UnfitExpress.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -10,6 +11,7 @@ namespace UnfitExpress.Vehicles
         [SerializeField] private VanController van;
         [SerializeField] private VanAudio vanAudio;
         [SerializeField] private FollowCamera followCamera;
+        [SerializeField] private PlayerCarry carry;
         [SerializeField] private float enterRange = 3.5f;
 
         private bool InVan => van.IsDriven;
@@ -22,16 +24,28 @@ namespace UnfitExpress.Vehicles
         private void Update()
         {
             Keyboard keyboard = Keyboard.current;
-            if (keyboard == null || !keyboard.eKey.wasPressedThisFrame)
+            if (keyboard == null)
             {
                 return;
             }
 
+            if (keyboard.fKey.wasPressedThisFrame)
+            {
+                ToggleVan();
+            }
+            else if (keyboard.eKey.wasPressedThisFrame && !InVan)
+            {
+                carry.TryInteract();
+            }
+        }
+
+        private void ToggleVan()
+        {
             if (InVan)
             {
                 Exit();
             }
-            else if (Vector3.Distance(player.transform.position, van.transform.position) <= enterRange)
+            else if (carry.Held == null && Vector3.Distance(player.transform.position, van.transform.position) <= enterRange)
             {
                 Enter();
             }

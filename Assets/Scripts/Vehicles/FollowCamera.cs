@@ -1,10 +1,18 @@
+using UnfitExpress.Gameplay;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace UnfitExpress.Vehicles
 {
     public sealed class FollowCamera : MonoBehaviour
     {
-        [SerializeField] private Vector3 playerOffset = new Vector3(0f, 8f, -8f);
+        [SerializeField] private float orbitDistance = 6.5f;
+        [SerializeField] private float pivotHeight = 1.6f;
+        [SerializeField] private float mouseSensitivity = 0.12f;
+        [SerializeField] private float minPitch = -8f;
+        [SerializeField] private float maxPitch = 60f;
+        [SerializeField] private float orbitSharpness = 18f;
+        [SerializeField] private float collisionRadius = 0.25f;
         [SerializeField] private float vehicleDistance = 10f;
         [SerializeField] private float vehicleHeight = 5.5f;
         [SerializeField] private float followSharpness = 5f;
@@ -13,15 +21,16 @@ namespace UnfitExpress.Vehicles
         private Transform target;
         private bool followsVehicle;
         private float yaw;
+        private float pitch = 20f;
+        private float smoothYaw;
+        private float smoothPitch = 20f;
 
         public void SetTarget(Transform newTarget)
         {
             target = newTarget;
             followsVehicle = newTarget.GetComponent<Rigidbody>() != null;
-            if (followsVehicle)
-            {
-                yaw = newTarget.eulerAngles.y;
-            }
+            yaw = newTarget.eulerAngles.y;
+            smoothYaw = yaw;
         }
 
         private void LateUpdate()
@@ -31,17 +40,50 @@ namespace UnfitExpress.Vehicles
                 return;
             }
 
-            Vector3 desired = followsVehicle ? VehiclePosition() : target.position + playerOffset;
-            float blend = 1f - Mathf.Exp(-followSharpness * Time.deltaTime);
-            transform.position = Vector3.Lerp(transform.position, desired, blend);
-            transform.rotation = Quaternion.LookRotation(target.position + Vector3.up * 1.2f - transform.position, Vector3.up);
+            if (followsVehicle)
+            {
+                FollowVehicle();
+            }
+            else
+            {
+                OrbitPlayer();
+            }
         }
 
-        private Vector3 VehiclePosition()
+        private void OrbitPlayer()
+        {
+            Mouse mouse = Mouse.current;
+            if (CursorLock.IsLocked && mouse != null)
+            {
+                Vector2 delta = mouse.delta.ReadValue() * mouseSensitivity;
+                yaw += delta.x;
+                pitch = Mathf.Clamp(pitch - delta.y, minPitch, maxPitch);
+            }
+
+            float blend = 1f - Mathf.Exp(-orbitSharpness * Time.unscaledDeltaTime);
+            smoothYaw = Mathf.LerpAngle(smoothYaw, yaw, blend);
+            smoothPitch = Mathf.Lerp(smoothPitch, pitch, blend);
+
+            Quaternion rotation = Quaternion.Euler(smoothPitch, smoothYaw, 0f);
+            Vector3 pivot = target.position + Vector3.up * pivotHeight;
+            Vector3 back = rotation * Vector3.back;
+            float distance = orbitDistance;
+            if (Physics.SphereCast(pivot, collisionRadius, back, out RaycastHit hit, orbitDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            {
+                distance = Mathf.Max(1f, hit.distance - 0.1f);
+            }
+
+            transform.SetPositionAndRotation(pivot + back * distance, rotation);
+        }
+
+        private void FollowVehicle()
         {
             yaw = Mathf.LerpAngle(yaw, target.eulerAngles.y, 1f - Mathf.Exp(-yawSharpness * Time.deltaTime));
             Vector3 back = Quaternion.Euler(0f, yaw, 0f) * Vector3.back * vehicleDistance;
-            return target.position + back + Vector3.up * vehicleHeight;
+            Vector3 desired = target.position + back + Vector3.up * vehicleHeight;
+            float blend = 1f - Mathf.Exp(-followSharpness * Time.deltaTime);
+            transform.position = Vector3.Lerp(transform.position, desired, blend);
+            transform.rotation = Quaternion.LookRotation(target.position + Vector3.up * 1.2f - transform.position, Vector3.up);
         }
     }
 }

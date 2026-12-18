@@ -24,6 +24,7 @@ namespace UnfitExpress.Player
         private float stepTimer;
 
         public bool InputEnabled { get; set; } = true;
+        public float SpeedMultiplier { get; set; } = 1f;
 
         private void Awake()
         {
@@ -49,7 +50,7 @@ namespace UnfitExpress.Player
             Vector2 input = InputEnabled ? ReadMoveInput() : Vector2.zero;
             bool sprinting = InputEnabled && IsSprintHeld() && input.sqrMagnitude > 0.01f;
             Vector3 direction = ToWorldDirection(input);
-            float speed = sprinting ? sprintSpeed : walkSpeed;
+            float speed = (sprinting ? sprintSpeed : walkSpeed) * SpeedMultiplier;
 
             Move(direction, speed);
             Rotate(direction);

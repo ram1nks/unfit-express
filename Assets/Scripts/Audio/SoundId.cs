@@ -13,10 +13,11 @@ namespace UnfitExpress.Audio
         TireScreech,
         VehicleCrash,
         VanDoor,
-        BoxPickupDrop,
+        BoxPickup,
         CardboardScrape,
         Footstep,
         PoliceSiren,
-        PedestrianShout
+        PedestrianShout,
+        BoxDrop
     }
 }

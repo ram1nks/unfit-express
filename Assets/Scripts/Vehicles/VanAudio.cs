@@ -1,3 +1,4 @@
+using System;
 using UnfitExpress.Audio;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,6 +14,8 @@ namespace UnfitExpress.Vehicles
         [SerializeField] private float screechSpeedThreshold = 4f;
         [SerializeField] private float crashImpulseThreshold = 4f;
         [SerializeField] private float crashCooldown = 0.4f;
+
+        public static event Action<Vector3> Honked;
 
         private VanController van;
         private LoopingSound engine;
@@ -50,7 +53,8 @@ namespace UnfitExpress.Vehicles
                 return;
             }
 
-            if (collision.relativeVelocity.magnitude < crashImpulseThreshold)
+            float impactSpeed = Mathf.Abs(Vector3.Dot(collision.relativeVelocity, collision.GetContact(0).normal));
+            if (impactSpeed < crashImpulseThreshold)
             {
                 return;
             }
@@ -95,7 +99,7 @@ namespace UnfitExpress.Vehicles
 
         private void UpdateHorn()
         {
-            if (!van.IsDriven || AudioManager.Instance == null)
+            if (!van.IsDriven)
             {
                 return;
             }
@@ -105,7 +109,13 @@ namespace UnfitExpress.Vehicles
             bool pressed = (keyboard != null && keyboard.hKey.wasPressedThisFrame)
                 || (mouse != null && mouse.leftButton.wasPressedThisFrame);
 
-            if (pressed)
+            if (!pressed)
+            {
+                return;
+            }
+
+            Honked?.Invoke(transform.position);
+            if (AudioManager.Instance != null)
             {
                 AudioManager.Instance.PlayAt(SoundId.VehicleHorn, transform.position);
             }

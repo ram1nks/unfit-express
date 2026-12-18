@@ -136,8 +136,6 @@ namespace UnfitExpress.Audio
         {
             if (!TryGetClip(id, out AudioClip clip))
             {
-                source.Stop();
-                source.clip = null;
                 return;
             }
 
