@@ -1,4 +1,6 @@
+// Edited with Claude and Ramin: added Damaged Cargo and Profanity Fine entries to Manifest "Fines so far" list
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using UnfitExpress.Audio;
 using UnfitExpress.Cargo;
@@ -106,7 +108,7 @@ namespace UnfitExpress.UI
             }
 
             timeText.text = UiFormat.Clock(session.TimeRemaining);
-            finesText.text = UiFormat.Money(-session.Fines);
+            finesText.text = UiFormat.Money(-(session.Fines + session.CustomerPenaltyTotal));
             netText.text = UiFormat.Money(session.NetSoFar);
             netText.color = session.NetSoFar < 0 ? UiTheme.StampRed : UiTheme.Ink;
 
@@ -114,6 +116,13 @@ namespace UnfitExpress.UI
             foreach (KeyValuePair<string, int> line in FineSummary.Build(session.Infractions))
             {
                 builder.AppendLine($"{line.Key} {UiFormat.Money(-line.Value)}");
+            }
+
+            foreach (IGrouping<string, CustomerPenalty> group in session.CustomerPenalties.GroupBy(penalty => penalty.Label))
+            {
+                int times = group.Count();
+                string label = times > 1 ? $"{group.Key} x{times}" : group.Key;
+                builder.AppendLine($"{label} {UiFormat.Money(-group.Sum(penalty => penalty.Amount))}");
             }
 
             fineListText.text = builder.Length > 0 ? builder.ToString() : "None yet";

@@ -1,3 +1,4 @@
+// Edited with Claude and Ramin: added damage and profanity penalties, moods and offline fallback
 using System;
 using System.Collections.Generic;
 using System.Threading;
@@ -13,11 +14,14 @@ using UnityEngine.InputSystem;
 namespace UnfitExpress.Residents
 {
     /// <summary>
-    /// Starts a conversation after a delivery or when the player presses T beside a resident, and passes what is
-    /// said to the model and back. The run stands still while someone is talking.
+    /// Starts a conversation after a delivery or when the player presses T beside a resident, passes what is
+    /// said to the model and back, and charges what the customer is owed. The run stands still while someone is talking.
     /// </summary>
     public sealed class ConversationDirector : MonoBehaviour
     {
+        private const string DamageLabel = "Damaged Cargo";
+        private const string ProfanityLabel = "Profanity Fine";
+
         [SerializeField] private LocalAiSettings ai;
         [SerializeField] private PlayerController player;
         [SerializeField] private FollowCamera followCamera;
@@ -25,7 +29,11 @@ namespace UnfitExpress.Residents
         [SerializeField] private float talkRange = 3.5f;
 
         private readonly List<Renderer> hiddenRenderers = new List<Renderer>();
+        private readonly List<string> charges = new List<string>();
         private CancellationTokenSource reply;
+
+        /// <summary>A delivery whose damage has not been charged yet.</summary>
+        private Resident unsettled;
 
         /// <summary>The resident being talked to, or null.</summary>
         public Resident Current { get; private set; }
@@ -35,14 +43,16 @@ namespace UnfitExpress.Residents
 
         public bool IsWaiting => reply != null;
         public LocalAiProblem? Problem { get; private set; }
+        public Mood? CurrentMood { get; private set; }
+
+        /// <summary>What this conversation has cost, ready to show.</summary>
+        public IReadOnlyList<string> Charges => charges;
+
         public string ModelName => ai.Model;
 
         public event Action Opened;
         public event Action Closed;
         public event Action Changed;
-
-        /// <summary>The message could not be answered. The view gives the text back to the player.</summary>
-        public event Action<string> Returned;
 
         private void OnEnable()
         {
@@ -108,9 +118,20 @@ namespace UnfitExpress.Residents
                 return;
             }
 
-            var said = new SpokenLine(true, text);
-            Current.Lines.Add(said);
-            _ = AnswerAsync(Current, text, null, said);
+            Current.Lines.Add(new SpokenLine(true, text));
+
+            // The local filter charges at once, so walking away or a silent model changes nothing.
+            bool profane = ResidentRules.HasProfanity(text);
+            if (profane)
+            {
+                FineProfanity();
+                CurrentMood = Mood.Angry;
+            }
+
+            CargoItem parcel = Current.Parcel;
+            bool delivered = Current.Zone.Completed;
+            ResidentReply fallback = ResidentRules.ChatFallback(delivered, ResidentPrompt.DamagePercent(parcel), profane);
+            _ = AnswerAsync(Current, text, fallback, true, profane);
         }
 
         public void Leave()
@@ -121,6 +142,7 @@ namespace UnfitExpress.Residents
             }
 
             StopReply();
+            SettleDamage(0);
             Current = null;
             Problem = null;
             foreach (Renderer hidden in hiddenRenderers)
@@ -139,9 +161,10 @@ namespace UnfitExpress.Residents
         {
             Resident resident = Array.Find(residents, candidate => candidate.Zone == zone);
             CargoItem parcel = resident.Parcel;
-            string scripted = ResidentPrompt.IsDamaged(parcel) ? resident.Profile.ThanksForDamaged : resident.Profile.Thanks;
+            ResidentReply fallback = ResidentRules.DeliveryFallback(resident.Profile, ResidentPrompt.DamagePercent(parcel));
+            unsettled = resident;
             Open(resident);
-            _ = AnswerAsync(resident, ResidentPrompt.Delivered(parcel), scripted, null);
+            _ = AnswerAsync(resident, ResidentPrompt.Delivered(parcel), fallback, false, false);
         }
 
         private void Talk(Resident resident)
@@ -150,7 +173,7 @@ namespace UnfitExpress.Residents
             if (resident.Lines.Count == 0)
             {
                 bool delivered = resident.Zone.Completed;
-                _ = AnswerAsync(resident, ResidentPrompt.WalkedUp(delivered), resident.Profile.Hello, null);
+                _ = AnswerAsync(resident, ResidentPrompt.WalkedUp(delivered), ResidentRules.GreetingFallback(resident.Profile), false, false);
             }
         }
 
@@ -159,6 +182,8 @@ namespace UnfitExpress.Residents
             Current = resident;
             Nearby = null;
             Problem = null;
+            CurrentMood = null;
+            charges.Clear();
             GameSession.Instance.BeginConversation();
             player.InputEnabled = false;
             foreach (Renderer visible in player.GetComponentsInChildren<Renderer>())
@@ -175,11 +200,8 @@ namespace UnfitExpress.Residents
             Opened?.Invoke();
         }
 
-        /// <summary>
-        /// Asks the model for the resident's next line. Without the AI the resident says the scripted line, if there
-        /// is one, and otherwise the player's message is taken back.
-        /// </summary>
-        private async Task AnswerAsync(Resident resident, string message, string scripted, SpokenLine said)
+        /// <summary>Asks the model for the resident's next line. Without the AI the resident says the preset one.</summary>
+        private async Task AnswerAsync(Resident resident, string message, ResidentReply fallback, bool fromPlayer, bool alreadyFined)
         {
             using var source = new CancellationTokenSource();
             reply = source;
@@ -189,66 +211,78 @@ namespace UnfitExpress.Residents
             resident.History.Add(asked);
             resident.Lines.Add(line);
             Changed?.Invoke();
+            ResidentReply answer;
             try
             {
-                line.Text = await LocalAiClient.ReplyAsync(ai, BuildMessages(resident, said != null), text =>
-                {
-                    if (!source.IsCancellationRequested)
-                    {
-                        line.Text = text;
-                        Changed?.Invoke();
-                    }
-                }, source.Token);
+                answer = await LocalAiClient.ReplyAsync(ai, BuildMessages(resident), source.Token);
+                source.Token.ThrowIfCancellationRequested();
             }
             catch (OperationCanceledException)
             {
-                // The player walked away. What was already said stays said.
-            }
-            catch (LocalAiException problem)
-            {
-                Debug.LogWarning($"{resident.Profile.ShortName} could not answer ({problem.Problem}): {problem.Message}");
-                Problem = problem.Problem;
-                line.Text = scripted ?? string.Empty;
-            }
-
-            if (line.Text.Length > 0)
-            {
-                resident.History.Add(ChatMessage.Resident(line.Text));
-            }
-            else
-            {
+                // The player walked away before the answer came.
                 resident.History.Remove(asked);
                 resident.Lines.Remove(line);
-                resident.Lines.Remove(said);
+                return;
+            }
+            catch (Exception error)
+            {
+                LocalAiProblem problem = error is LocalAiException known ? known.Problem : LocalAiProblem.Failed;
+                Debug.LogWarning($"{resident.Profile.ShortName} uses a preset line ({problem}): {error.Message}");
+                Problem = problem;
+                answer = fallback;
             }
 
-            if (reply != source)
+            line.Text = answer.Text;
+            resident.History.Add(ChatMessage.Resident(answer.ToJson()));
+            reply = null;
+            CurrentMood = alreadyFined ? Mood.Angry : answer.Mood;
+            if (fromPlayer && !alreadyFined && answer.Profanity)
+            {
+                FineProfanity();
+                CurrentMood = Mood.Angry;
+            }
+
+            SettleDamage(answer.DamagePenalty);
+            Changed?.Invoke();
+        }
+
+        private void SettleDamage(int suggested)
+        {
+            if (unsettled == null)
             {
                 return;
             }
 
-            reply = null;
-            Changed?.Invoke();
-            if (said != null && line.Text.Length == 0)
+            int amount = ResidentRules.DamagePenalty(ResidentPrompt.DamagePercent(unsettled.Parcel), suggested);
+            unsettled = null;
+            if (amount > 0)
             {
-                Returned?.Invoke(said.Text);
+                Charge(DamageLabel, amount);
             }
         }
 
-        private List<ChatMessage> BuildMessages(Resident resident, bool fromPlayer)
+        private void FineProfanity()
+        {
+            Charge(ProfanityLabel, ResidentRules.ProfanityFine);
+        }
+
+        private void Charge(string label, int amount)
+        {
+            GameSession.Instance.RegisterCustomerPenalty(label, amount);
+            charges.Add($"-{amount} {label}");
+            Changed?.Invoke();
+        }
+
+        private List<ChatMessage> BuildMessages(Resident resident)
         {
             var messages = new List<ChatMessage>
             {
-                ChatMessage.System(ResidentPrompt.Character(resident.Profile, resident.Zone.DoorstepName, resident.Parcel, GameSession.Instance))
+                ChatMessage.System(ResidentPrompt.Character(resident.Profile, resident.Zone.DoorstepName, resident.Parcel))
             };
             int first = Mathf.Max(0, resident.History.Count - ai.RememberedMessages);
             messages.AddRange(resident.History.GetRange(first, resident.History.Count - first));
-            if (fromPlayer)
-            {
-                int last = messages.Count - 1;
-                messages[last] = ChatMessage.Courier(ResidentPrompt.WithLengthReminder(messages[last].content));
-            }
-
+            int last = messages.Count - 1;
+            messages[last] = ChatMessage.Courier(ResidentPrompt.WithLengthReminder(messages[last].content));
             return messages;
         }
 

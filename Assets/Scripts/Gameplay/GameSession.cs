@@ -1,3 +1,4 @@
+// Edited with Claude and Ramin: added customer penalties to the score
 using System;
 using System.Collections.Generic;
 using UnfitExpress.Cargo;
@@ -14,12 +15,15 @@ namespace UnfitExpress.Gameplay
 
         private readonly List<CargoItem> delivered = new List<CargoItem>();
         private readonly List<Infraction> infractions = new List<Infraction>();
+        private readonly List<CustomerPenalty> customerPenalties = new List<CustomerPenalty>();
         private int totalDeliveries;
 
         public static GameSession Instance { get; private set; }
 
         public float TimeRemaining { get; private set; }
         public int Fines { get; private set; }
+        public int CustomerPenaltyTotal { get; private set; }
+        public IReadOnlyList<CustomerPenalty> CustomerPenalties => customerPenalties;
         public bool IsEnded { get; private set; }
         public int DeliveredCount => delivered.Count;
         public int TotalDeliveries => totalDeliveries;
@@ -39,7 +43,7 @@ namespace UnfitExpress.Gameplay
         {
             get
             {
-                int net = -Fines;
+                int net = -Fines - CustomerPenaltyTotal;
                 foreach (CargoItem item in delivered)
                 {
                     net += item.Payout - DamageCost(item);
@@ -137,6 +141,19 @@ namespace UnfitExpress.Gameplay
             Changed?.Invoke();
         }
 
+        /// <summary>Money a resident takes off the pay. It does not raise police suspicion.</summary>
+        public void RegisterCustomerPenalty(string label, int amount)
+        {
+            if (IsEnded || amount <= 0)
+            {
+                return;
+            }
+
+            CustomerPenaltyTotal += amount;
+            customerPenalties.Add(new CustomerPenalty(label, amount));
+            Changed?.Invoke();
+        }
+
         public void RegisterDelivery(CargoItem item)
         {
             if (IsEnded || delivered.Contains(item))
@@ -189,7 +206,7 @@ namespace UnfitExpress.Gameplay
 
             bool allDelivered = totalDeliveries > 0 && delivered.Count >= totalDeliveries;
             int timeBonus = allDelivered ? Mathf.FloorToInt(TimeRemaining) * timeBonusPerSecond : 0;
-            return new RunSummary(delivered.Count, totalDeliveries, basePayout, timeBonus, damage, Fines);
+            return new RunSummary(delivered.Count, totalDeliveries, basePayout, timeBonus, damage, Fines, CustomerPenaltyTotal);
         }
     }
 }

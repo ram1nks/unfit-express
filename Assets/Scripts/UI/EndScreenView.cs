@@ -1,5 +1,7 @@
+// Edited with Claude and Ramin: added customer penalty lines to the receipt
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnfitExpress.Audio;
 using UnfitExpress.Cargo;
 using UnfitExpress.Gameplay;
@@ -112,6 +114,14 @@ namespace UnfitExpress.UI
             foreach (KeyValuePair<string, int> fine in FineSummary.Build(session.Infractions))
             {
                 AddLine(costLines, fine.Key, UiFormat.Money(-fine.Value));
+            }
+
+            // One line per kind, so repeated fines do not stretch the receipt off the screen.
+            foreach (IGrouping<string, CustomerPenalty> group in session.CustomerPenalties.GroupBy(penalty => penalty.Label))
+            {
+                int times = group.Count();
+                string label = times > 1 ? $"{group.Key} x{times}" : group.Key;
+                AddLine(costLines, label, UiFormat.Money(-group.Sum(penalty => penalty.Amount)));
             }
 
             bool hasCosts = costLines.childCount > 0;

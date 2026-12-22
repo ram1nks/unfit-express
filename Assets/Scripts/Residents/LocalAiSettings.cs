@@ -1,3 +1,4 @@
+// Edited with Claude and Ramin: reply timeout is now 10-15 seconds
 using UnityEngine;
 
 namespace UnfitExpress.Residents
@@ -16,7 +17,7 @@ namespace UnfitExpress.Residents
         [SerializeField] private int rememberedMessages = 16;
         [Tooltip("How long the model stays in graphics memory after the last message.")]
         [SerializeField] private string keepLoaded = "10m";
-        [SerializeField] private float timeoutSeconds = 120f;
+        [SerializeField] private float timeoutSeconds = 12f;
 
         public string Address => address.TrimEnd('/');
         public string Model => model;
@@ -25,6 +26,6 @@ namespace UnfitExpress.Residents
         public float Temperature => temperature;
         public int RememberedMessages => rememberedMessages;
         public string KeepLoaded => keepLoaded;
-        public float TimeoutSeconds => timeoutSeconds;
+        public float TimeoutSeconds => Mathf.Clamp(timeoutSeconds, 10f, 15f);
     }
 }

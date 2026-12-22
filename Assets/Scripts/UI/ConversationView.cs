@@ -1,3 +1,4 @@
+// Edited with Claude and Ramin: added typing indicator, mood badge and penalty notice
 using System.Collections.Generic;
 using UnfitExpress.Audio;
 using UnfitExpress.Gameplay;
@@ -30,13 +31,17 @@ namespace UnfitExpress.UI
         private readonly List<ChatBubble> bubbles = new List<ChatBubble>();
         private readonly List<SpokenLine> shown = new List<SpokenLine>();
         private int focusFrame = -1;
+        private Image moodBadge;
+        private Text moodText;
+        private Vector2 viewportBottom;
 
         private void Awake()
         {
             director.Opened += Open;
             director.Closed += Close;
             director.Changed += Refresh;
-            director.Returned += GiveBack;
+            viewportBottom = ((RectTransform)scroll.transform).offsetMin;
+            BuildMoodBadge();
             input.onSubmit.AddListener(_ => Send());
             sendButton.onClick.AddListener(Send);
             leaveButton.onClick.AddListener(director.Leave);
@@ -48,7 +53,6 @@ namespace UnfitExpress.UI
             director.Opened -= Open;
             director.Closed -= Close;
             director.Changed -= Refresh;
-            director.Returned -= GiveBack;
         }
 
         private void Update()
@@ -124,15 +128,6 @@ namespace UnfitExpress.UI
             FocusInput();
         }
 
-        private void GiveBack(string text)
-        {
-            if (input.text.Length == 0)
-            {
-                input.text = text;
-                input.MoveTextEnd(false);
-            }
-        }
-
         private void FocusInput()
         {
             focusFrame = Time.frameCount;
@@ -172,24 +167,74 @@ namespace UnfitExpress.UI
             }
 
             ShowDots();
-            notice.SetActive(director.Problem.HasValue);
-            if (director.Problem.HasValue)
-            {
-                noticeText.text = Explain(director.Problem.Value);
-            }
-
+            ShowNotice();
+            ShowMood();
             sendButton.interactable = !director.IsWaiting;
             LayoutRebuilder.ForceRebuildLayoutImmediate(scroll.content);
             scroll.verticalNormalizedPosition = 0f;
         }
 
-        /// <summary>Moving dots until the first word of a reply arrives.</summary>
+        /// <summary>Charges come first. Otherwise it says why a preset line was used.</summary>
+        private void ShowNotice()
+        {
+            bool charged = director.Charges.Count > 0;
+            bool visible = charged || director.Problem.HasValue;
+            notice.SetActive(visible);
+            if (visible)
+            {
+                noticeText.text = charged ? string.Join("   ", director.Charges) : Explain(director.Problem.Value);
+            }
+
+            // The lines make room, so the strip never covers the latest reply.
+            float covered = visible ? ((RectTransform)notice.transform).rect.height : 0f;
+            ((RectTransform)scroll.transform).offsetMin = viewportBottom + Vector2.up * covered;
+        }
+
+        private void BuildMoodBadge()
+        {
+            // The role line is 22 design units high, which gives the size of one unit.
+            float unit = roleText.rectTransform.sizeDelta.y / 22f;
+            moodBadge = new GameObject("Mood", typeof(RectTransform)).AddComponent<Image>();
+            moodBadge.raycastTarget = false;
+            RectTransform badge = moodBadge.rectTransform;
+            badge.SetParent(nameText.transform.parent, false);
+            badge.anchorMin = badge.anchorMax = badge.pivot = Vector2.one;
+            badge.anchoredPosition = new Vector2(-10f, -10f) * unit;
+            badge.sizeDelta = new Vector2(84f, 24f) * unit;
+
+            moodText = new GameObject("Text", typeof(RectTransform)).AddComponent<Text>();
+            moodText.rectTransform.SetParent(badge, false);
+            moodText.rectTransform.anchorMin = Vector2.zero;
+            moodText.rectTransform.anchorMax = Vector2.one;
+            moodText.rectTransform.sizeDelta = Vector2.zero;
+            moodText.font = roleText.font;
+            moodText.fontSize = Mathf.RoundToInt(15f * unit);
+            moodText.alignment = TextAnchor.MiddleCenter;
+            moodText.raycastTarget = false;
+        }
+
+        private void ShowMood()
+        {
+            Mood? mood = director.CurrentMood;
+            moodBadge.gameObject.SetActive(mood.HasValue);
+            if (!mood.HasValue)
+            {
+                return;
+            }
+
+            moodBadge.color = mood == Mood.Angry ? UiTheme.StampRed : mood == Mood.Happy ? UiTheme.Orange : UiTheme.Ink;
+            moodText.color = mood == Mood.Happy ? UiTheme.Ink : UiTheme.Paper;
+            moodText.text = mood.Value.ToString();
+        }
+
+        /// <summary>A typing line at the bottom of the list until the reply arrives.</summary>
         private void ShowDots()
         {
             int last = shown.Count - 1;
             if (director.IsWaiting && last >= 0 && shown[last].Text.Length == 0)
             {
-                bubbles[last].Show(new string('.', 1 + (int)(Time.unscaledTime / DotSeconds) % 3));
+                string dots = new string('.', 1 + (int)(Time.unscaledTime / DotSeconds) % 3);
+                bubbles[last].Show($"{director.Current.Profile.ShortName} is typing{dots}");
             }
         }
 
@@ -198,13 +243,13 @@ namespace UnfitExpress.UI
             switch (problem)
             {
                 case LocalAiProblem.NotRunning:
-                    return "Ollama is not running on this computer. Start it, then send again.";
+                    return "Preset reply: Ollama is not running on this computer.";
                 case LocalAiProblem.ModelMissing:
-                    return $"The AI model is missing. Run: ollama pull {director.ModelName}";
+                    return $"Preset reply. Run: ollama pull {director.ModelName}";
                 case LocalAiProblem.TooSlow:
-                    return "The AI took too long to answer. Send again.";
+                    return "Preset reply: the AI took too long.";
                 default:
-                    return "The AI could not answer. Send again.";
+                    return "Preset reply: the AI could not answer.";
             }
         }
     }

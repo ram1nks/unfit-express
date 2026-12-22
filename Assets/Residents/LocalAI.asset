@@ -19,4 +19,4 @@ MonoBehaviour:
   temperature: 0.8
   rememberedMessages: 16
   keepLoaded: 10m
-  timeoutSeconds: 120
+  timeoutSeconds: 12
