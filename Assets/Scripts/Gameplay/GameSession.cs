@@ -25,7 +25,12 @@ namespace UnfitExpress.Gameplay
         public int TotalDeliveries => totalDeliveries;
         public float RunDuration => runDuration;
         public bool IsPaused { get; private set; }
-        public bool AcceptsInput => !IsEnded && !IsPaused;
+        public bool IsTalking { get; private set; }
+        public bool AcceptsInput => !IsEnded && !IsPaused && !IsTalking;
+
+        /// <summary>The frame a conversation ended, so the Esc that ended it does not also pause the game.</summary>
+        public int ConversationEndedFrame { get; private set; } = -1;
+
         public IReadOnlyList<CargoItem> DeliveredItems => delivered;
         public IReadOnlyList<Infraction> Infractions => infractions;
 
@@ -103,6 +108,21 @@ namespace UnfitExpress.Gameplay
             Time.timeScale = paused ? 0f : 1f;
         }
 
+        /// <summary>Holds the clock and the world while the player talks to a resident.</summary>
+        public void BeginConversation()
+        {
+            IsTalking = true;
+            Time.timeScale = 0f;
+        }
+
+        public void EndConversation()
+        {
+            IsTalking = false;
+            ConversationEndedFrame = Time.frameCount;
+            Time.timeScale = 1f;
+            EndIfAllDelivered();
+        }
+
         public void ReportInfraction(Infraction infraction)
         {
             if (IsEnded)
@@ -126,7 +146,13 @@ namespace UnfitExpress.Gameplay
 
             delivered.Add(item);
             Changed?.Invoke();
-            if (delivered.Count >= totalDeliveries)
+            EndIfAllDelivered();
+        }
+
+        /// <summary>The last customer gets to say thank you before the receipt comes out.</summary>
+        private void EndIfAllDelivered()
+        {
+            if (!IsTalking && totalDeliveries > 0 && delivered.Count >= totalDeliveries)
             {
                 End();
             }

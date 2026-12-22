@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnfitExpress.Cargo;
 using UnfitExpress.Gameplay;
+using UnfitExpress.Residents;
 using UnfitExpress.Vehicles;
 using UnfitExpress.World;
 using UnityEngine;
@@ -23,6 +24,7 @@ namespace UnfitExpress.UI
         [Header("Visibility")]
         [SerializeField] private GameObject groups;
         [SerializeField] private ManifestView manifest;
+        [SerializeField] private ConversationDirector conversation;
 
         [Header("Size")]
         [Tooltip("1 is the size in the design. Everything keeps its corner of the screen.")]
@@ -328,6 +330,10 @@ namespace UnfitExpress.UI
                 case PlayerCarry.ActionKind.WrongAddress:
                     prompt.Show("!", "Wrong address", $"This one goes to {carry.Held.Destination.DoorstepName}", carry.transform.position + Vector3.up * 1.2f);
                     break;
+                case PlayerCarry.ActionKind.None when conversation.Nearby != null:
+                    Resident resident = conversation.Nearby;
+                    prompt.Show("T", $"Talk to {resident.Profile.ShortName}", resident.Profile.Role, resident.transform.position + Vector3.up * 1.3f);
+                    break;
                 default:
                     prompt.Hide();
                     break;
@@ -356,6 +362,11 @@ namespace UnfitExpress.UI
                 else if (Vector3.Distance(carry.transform.position, van.transform.position) <= enterRange)
                 {
                     AddHint("F", "Drive");
+                }
+
+                if (conversation.Nearby != null)
+                {
+                    AddHint("T", "Talk");
                 }
             }
 

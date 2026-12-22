@@ -54,14 +54,14 @@ namespace UnfitExpress.UI.EditorTools
             (string key, string action)[] keys =
             {
                 ("WASD", "Walk, or drive and steer"), ("Mouse", "Look around on foot"), ("Shift", "Sprint"), ("Space", "Handbrake in the van"),
-                ("E", "Pick up, load, take out, deliver"), ("F", "Get in or out of the van"), ("H", "Horn (or left click)"), ("Tab", "Manifest (or M)")
+                ("E", "Pick up, load, take out, deliver"), ("T", "Talk to a customer, then type"), ("F", "Get in or out of the van"), ("H", "Horn (or left click)"), ("Tab", "Manifest (or M)")
             };
             for (int i = 0; i < keys.Length; i++)
             {
-                float y = 103f + 56.75f * i;
+                float y = 103f + 50.4f * i;
                 RectTransform cap = KeyCap(sheet, keys[i].key, UiTheme.Ink, out _, out _, true);
-                cap.anchoredPosition = new Vector2(620f, -(y + 13f)) * Scale;
-                Label(sheet, $"Action {keys[i].key}", 718f, y, 360f, 56f, keys[i].action, Body, 18f, UiTheme.Ink);
+                cap.anchoredPosition = new Vector2(620f, -(y + 10f)) * Scale;
+                Label(sheet, $"Action {keys[i].key}", 718f, y, 360f, 50f, keys[i].action, Body, 18f, UiTheme.Ink);
                 if (i > 0)
                 {
                     Box(sheet, $"KeyRule {i}", 600f, y - 1f, 500f, 2f, UiTheme.Hairline);

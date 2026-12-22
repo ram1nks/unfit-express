@@ -312,6 +312,9 @@ namespace UnfitExpress.UI.EditorTools
                 case float number:
                     property.floatValue = number;
                     break;
+                case string text:
+                    property.stringValue = text;
+                    break;
                 case bool flag:
                     property.boolValue = flag;
                     break;

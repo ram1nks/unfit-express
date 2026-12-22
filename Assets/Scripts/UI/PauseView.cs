@@ -38,7 +38,8 @@ namespace UnfitExpress.UI
         private void Update()
         {
             Keyboard keyboard = Keyboard.current;
-            if (keyboard == null || !keyboard.escapeKey.wasPressedThisFrame || session.IsEnded || SubScreen.LastClosedFrame == Time.frameCount)
+            if (keyboard == null || !keyboard.escapeKey.wasPressedThisFrame || session.IsEnded || session.IsTalking
+                || session.ConversationEndedFrame == Time.frameCount || SubScreen.LastClosedFrame == Time.frameCount)
             {
                 return;
             }

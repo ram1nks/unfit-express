@@ -18,7 +18,12 @@ namespace UnfitExpress.Vehicles
         [SerializeField] private float followSharpness = 5f;
         [SerializeField] private float yawSharpness = 2.5f;
 
+        [Header("Close-up of a resident")]
+        [SerializeField] private Vector3 closeUpOffset = new Vector3(0.75f, 1.45f, 2.3f);
+        [SerializeField] private float closeUpLookHeight = 1.25f;
+
         private Transform target;
+        private Transform closeUp;
         private bool followsVehicle;
         private float yaw;
         private float pitch = 20f;
@@ -33,8 +38,20 @@ namespace UnfitExpress.Vehicles
             smoothYaw = yaw;
         }
 
+        /// <summary>Frames a person from the front, on the left of the screen. Null returns to the target.</summary>
+        public void SetCloseUp(Transform person)
+        {
+            closeUp = person;
+        }
+
         private void LateUpdate()
         {
+            if (closeUp != null)
+            {
+                ShowCloseUp();
+                return;
+            }
+
             if (target == null)
             {
                 return;
@@ -48,6 +65,14 @@ namespace UnfitExpress.Vehicles
             {
                 OrbitPlayer();
             }
+        }
+
+        private void ShowCloseUp()
+        {
+            Vector3 side = closeUp.right * -closeUpOffset.x;
+            Vector3 eye = closeUp.position + side + closeUp.up * closeUpOffset.y + closeUp.forward * closeUpOffset.z;
+            Vector3 look = closeUp.position + side + closeUp.up * closeUpLookHeight;
+            transform.SetPositionAndRotation(eye, Quaternion.LookRotation(look - eye, Vector3.up));
         }
 
         private void OrbitPlayer()

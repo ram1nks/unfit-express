@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnfitExpress.Cargo;
 using UnfitExpress.Minimap;
+using UnfitExpress.Residents;
 using UnfitExpress.World;
 using UnityEditor;
 using UnityEngine;
@@ -52,6 +53,7 @@ namespace UnfitExpress.UI.EditorTools
             var howTo = Embed(howToPrefab, canvas);
             var settings = Embed(settingsPrefab, canvas);
             BuildPause(canvas, GetOrAdd<PauseView>(hud.gameObject), manifest, howTo, settings);
+            BuildConversation(canvas, hud);
             BuildEndScreen(canvas, hud.GetComponent<EndScreenView>());
             RetireOldMinimap();
         }
@@ -418,6 +420,109 @@ namespace UnfitExpress.UI.EditorTools
         {
             Label(sheet, caption, x, 531f, 170f, 20f, caption, Caption, 16f, UiTheme.Ink);
             return Label(sheet, $"{caption} value", x, 550f, 170f, 42f, "0", Heavy, 38f, UiTheme.Ink);
+        }
+
+        private static void BuildConversation(Transform canvas, HudView hud)
+        {
+            var director = Object.FindFirstObjectByType<ConversationDirector>();
+            if (director == null)
+            {
+                throw new System.InvalidOperationException("Run Tools/Unfit Express/Place Residents before building the UI.");
+            }
+
+            RectTransform panel = Fill(canvas, "Conversation");
+            RectTransform sheet = Group(panel, "Sheet", new Vector2(1f, 0.5f), 684f, 44f, 556f, 632f);
+            Paper(sheet);
+            Box(sheet, "Tile", 0f, 0f, 84f, 84f, UiTheme.Orange);
+            Text initial = Label(sheet, "Initial", 0f, 0f, 84f, 84f, "O", Logo, 66f, UiTheme.Ink, TextAnchor.MiddleCenter);
+            Box(sheet, "TileRule", 84f, 0f, 5f, 84f, UiTheme.Ink);
+            Text name = Shrink(Label(sheet, "Name", 106f, 8f, 434f, 46f, "Name", Heavy, 42f, UiTheme.Ink), 26f);
+            Text role = Shrink(Label(sheet, "Role", 106f, 53f, 434f, 22f, "Role", Caption, 17f, UiTheme.Ink), 13f);
+            Box(sheet, "HeaderRule", 0f, 84f, 556f, 5f, UiTheme.Ink);
+
+            RectTransform viewport = Area(sheet, "Lines", 0f, 89f, 556f, 405f);
+            viewport.gameObject.AddComponent<RectMask2D>();
+            Paint(viewport, Color.clear).raycastTarget = true;
+            RectTransform content = Create(viewport, "Content");
+            content.anchorMin = new Vector2(0f, 1f);
+            content.anchorMax = content.pivot = Vector2.one;
+            content.sizeDelta = Vector2.zero;
+            var stack = content.gameObject.AddComponent<VerticalLayoutGroup>();
+            stack.childControlWidth = stack.childControlHeight = true;
+            stack.childForceExpandHeight = false;
+            stack.spacing = 10f * Scale;
+            stack.padding = new RectOffset(27, 27, 24, 24);
+            content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            var scroll = viewport.gameObject.AddComponent<ScrollRect>();
+            scroll.content = content;
+            scroll.viewport = viewport;
+            scroll.horizontal = false;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.scrollSensitivity = 40f;
+            ChatBubble residentBubble = Bubble(sheet, "ResidentBubble", TextAnchor.UpperLeft, UiTheme.MapGround, UiTheme.Ink);
+            ChatBubble playerBubble = Bubble(sheet, "PlayerBubble", TextAnchor.UpperRight, UiTheme.Ink, UiTheme.Paper);
+
+            Image notice = Box(sheet, "Notice", 0f, 458f, 556f, 36f, UiTheme.StampRed);
+            Text noticeText = Shrink(Label(notice.transform, "Text", 18f, 0f, 520f, 36f, "Notice", Body, 16f, UiTheme.Paper), 11f);
+            Box(sheet, "InputRule", 0f, 494f, 556f, 5f, UiTheme.Ink);
+            InputField input = TypingField(sheet, 0f, 499f, 432f, 66f);
+            Box(sheet, "SendRule", 432f, 499f, 4f, 66f, UiTheme.Ink);
+            LabelButton send = Button(sheet, "Send", 436f, 499f, 120f, 66f, Heavy, 30f, true, null, 10f, TextAnchor.MiddleCenter);
+            Box(sheet, "FootRule", 0f, 565f, 556f, 5f, UiTheme.Ink);
+            LabelButton leave = BackButton(sheet, 0f, 570f, 160f, 62f);
+            leave.GetComponentsInChildren<Text>()[1].text = "Leave";
+            Label(sheet, "ClockNote", 180f, 570f, 356f, 62f, "The clock is stopped while you talk", Caption, 16f, UiTheme.Ink, TextAnchor.MiddleRight);
+
+            Wire(GetOrAdd<ConversationView>(hud.gameObject), ("director", director), ("panel", panel.gameObject), ("initialText", initial), ("nameText", name), ("roleText", role),
+                ("scroll", scroll), ("residentBubble", residentBubble), ("playerBubble", playerBubble), ("notice", notice.gameObject), ("noticeText", noticeText),
+                ("input", input), ("sendButton", send), ("leaveButton", leave));
+            Wire(hud, ("conversation", director));
+            panel.gameObject.SetActive(false);
+        }
+
+        /// <summary>A full-width row whose bubble is only as wide as its words need.</summary>
+        private static ChatBubble Bubble(Transform parent, string name, TextAnchor side, Color fill, Color ink)
+        {
+            const int Gap = 105;
+            RectTransform row = Area(parent, name, 0f, 0f, 520f, 40f);
+            var line = row.gameObject.AddComponent<HorizontalLayoutGroup>();
+            line.childControlWidth = line.childControlHeight = true;
+            line.childForceExpandWidth = line.childForceExpandHeight = false;
+            line.childAlignment = side;
+            line.padding = side == TextAnchor.UpperLeft ? new RectOffset(0, Gap, 0, 0) : new RectOffset(Gap, 0, 0, 0);
+            RectTransform box = Create(row, "Box");
+            Paint(box, fill);
+            var inside = box.gameObject.AddComponent<HorizontalLayoutGroup>();
+            inside.childControlWidth = inside.childControlHeight = true;
+            inside.childForceExpandWidth = false;
+            inside.padding = new RectOffset(21, 21, 13, 15);
+            Text words = AddText(Create(box, "Words"), "Words", Body, 18f, ink, TextAnchor.UpperLeft);
+            words.horizontalOverflow = HorizontalWrapMode.Wrap;
+            var bubble = row.gameObject.AddComponent<ChatBubble>();
+            Wire(bubble, ("words", words));
+            row.gameObject.SetActive(false);
+            return bubble;
+        }
+
+        private static InputField TypingField(Transform parent, float x, float y, float w, float h)
+        {
+            Image field = Box(parent, "Typing", x, y, w, h, UiTheme.Paper);
+            field.raycastTarget = true;
+            Text hint = Label(field.transform, "Hint", 18f, 0f, w - 36f, h, "Say something", Body, 19f, UiTheme.StruckGrey);
+            Text typed = Label(field.transform, "Typed", 18f, 0f, w - 36f, h, string.Empty, Body, 19f, UiTheme.Ink);
+            var input = field.gameObject.AddComponent<ChatField>();
+            input.transition = Selectable.Transition.None;
+            input.navigation = new Navigation { mode = Navigation.Mode.None };
+            input.targetGraphic = field;
+            input.textComponent = typed;
+            input.placeholder = hint;
+            input.lineType = InputField.LineType.SingleLine;
+            input.characterLimit = 240;
+            input.customCaretColor = true;
+            input.caretColor = UiTheme.Ink;
+            input.caretWidth = 3;
+            input.selectionColor = new Color(UiTheme.Orange.r, UiTheme.Orange.g, UiTheme.Orange.b, 0.45f);
+            return input;
         }
 
         private static void BuildEndScreen(Transform canvas, EndScreenView view)
