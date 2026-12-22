@@ -15,6 +15,8 @@ namespace UnfitExpress.Gameplay
 
         public int Value { get; private set; }
         public bool PoliceAlert { get; private set; }
+        public int MaxValue => maxValue;
+        public int PoliceAlertThreshold => policeAlertThreshold;
         public int StarCount => starThresholds.Length;
 
         public int Stars

@@ -34,6 +34,7 @@ namespace UnfitExpress.Cargo
         private void OnEnable()
         {
             Registry.Add(this);
+            Registry.Sort((a, b) => a.weightKg.CompareTo(b.weightKg));
         }
 
         private void OnDisable()

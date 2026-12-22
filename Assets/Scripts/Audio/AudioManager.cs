@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnfitExpress.Gameplay;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -49,6 +50,7 @@ namespace UnfitExpress.Audio
 
         private void Start()
         {
+            ApplyVolumes();
             if (playMusicOnStart)
             {
                 PlayMusic(SoundId.BackgroundMusic);
@@ -73,6 +75,14 @@ namespace UnfitExpress.Audio
         private void OnValidate()
         {
             EnsureAllEntries();
+        }
+
+        /// <summary>Sends the saved volume settings to the mixer groups.</summary>
+        public void ApplyVolumes()
+        {
+            mixer.SetFloat("MusicVolume", GameSettings.ToDecibels(GameSettings.Music));
+            mixer.SetFloat("SfxVolume", GameSettings.ToDecibels(GameSettings.Sfx));
+            mixer.SetFloat("AmbienceVolume", GameSettings.ToDecibels(GameSettings.Ambience));
         }
 
         public void Play2D(SoundId id)

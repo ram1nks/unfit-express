@@ -1,4 +1,5 @@
 using UnfitExpress.Cargo;
+using UnfitExpress.Gameplay;
 using UnfitExpress.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -24,7 +25,7 @@ namespace UnfitExpress.Vehicles
         private void Update()
         {
             Keyboard keyboard = Keyboard.current;
-            if (keyboard == null)
+            if (keyboard == null || (GameSession.Instance != null && !GameSession.Instance.AcceptsInput))
             {
                 return;
             }

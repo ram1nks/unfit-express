@@ -1,5 +1,6 @@
 using System;
 using UnfitExpress.Audio;
+using UnfitExpress.Gameplay;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -99,7 +100,7 @@ namespace UnfitExpress.Vehicles
 
         private void UpdateHorn()
         {
-            if (!van.IsDriven)
+            if (!van.IsDriven || (GameSession.Instance != null && !GameSession.Instance.AcceptsInput))
             {
                 return;
             }

@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: 19c51089e09ca1747bbbe0b6a5d1ff15
+  - enabled: 1
     path: Assets/Scenes/PortoTransit.unity
     guid: 9125af206432a334d83b4cbe7bb9001a
   m_configObjects:

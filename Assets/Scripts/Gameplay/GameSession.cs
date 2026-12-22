@@ -13,6 +13,7 @@ namespace UnfitExpress.Gameplay
         [SerializeField] private SuspicionMeter suspicion;
 
         private readonly List<CargoItem> delivered = new List<CargoItem>();
+        private readonly List<Infraction> infractions = new List<Infraction>();
         private int totalDeliveries;
 
         public static GameSession Instance { get; private set; }
@@ -22,6 +23,27 @@ namespace UnfitExpress.Gameplay
         public bool IsEnded { get; private set; }
         public int DeliveredCount => delivered.Count;
         public int TotalDeliveries => totalDeliveries;
+        public float RunDuration => runDuration;
+        public bool IsPaused { get; private set; }
+        public bool AcceptsInput => !IsEnded && !IsPaused;
+        public IReadOnlyList<CargoItem> DeliveredItems => delivered;
+        public IReadOnlyList<Infraction> Infractions => infractions;
+
+        /// <summary>Delivered payouts minus their damage minus fines. The time bonus is only known at the end.</summary>
+        public int NetSoFar
+        {
+            get
+            {
+                int net = -Fines;
+                foreach (CargoItem item in delivered)
+                {
+                    net += item.Payout - DamageCost(item);
+                }
+
+                return net;
+            }
+        }
+
         public SuspicionMeter Suspicion => suspicion;
 
         public event Action Changed;
@@ -65,6 +87,22 @@ namespace UnfitExpress.Gameplay
             }
         }
 
+        public static int DamageCost(CargoItem item)
+        {
+            return Mathf.RoundToInt(item.Payout * (1f - item.HealthFraction));
+        }
+
+        public void SetPaused(bool paused)
+        {
+            if (IsEnded || IsPaused == paused)
+            {
+                return;
+            }
+
+            IsPaused = paused;
+            Time.timeScale = paused ? 0f : 1f;
+        }
+
         public void ReportInfraction(Infraction infraction)
         {
             if (IsEnded)
@@ -73,6 +111,7 @@ namespace UnfitExpress.Gameplay
             }
 
             Fines += infraction.Fine;
+            infractions.Add(infraction);
             suspicion.Add(infraction.Suspicion);
             InfractionReported?.Invoke(infraction);
             Changed?.Invoke();
@@ -119,7 +158,7 @@ namespace UnfitExpress.Gameplay
             foreach (CargoItem item in delivered)
             {
                 basePayout += item.Payout;
-                damage += Mathf.RoundToInt(item.Payout * (1f - item.HealthFraction));
+                damage += DamageCost(item);
             }
 
             bool allDelivered = totalDeliveries > 0 && delivered.Count >= totalDeliveries;

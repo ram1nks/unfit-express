@@ -55,7 +55,7 @@ namespace UnfitExpress.Vehicles
             Mouse mouse = Mouse.current;
             if (CursorLock.IsLocked && mouse != null)
             {
-                Vector2 delta = mouse.delta.ReadValue() * mouseSensitivity;
+                Vector2 delta = mouse.delta.ReadValue() * (mouseSensitivity * GameSettings.MouseScale);
                 yaw += delta.x;
                 pitch = Mathf.Clamp(pitch - delta.y, minPitch, maxPitch);
             }

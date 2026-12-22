@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Text;
 using UnfitExpress.Audio;
 using UnfitExpress.Cargo;
@@ -8,14 +9,20 @@ using UnityEngine.UI;
 
 namespace UnfitExpress.UI
 {
+    /// <summary>The run keeps going while the manifest is open.</summary>
     public sealed class ManifestView : MonoBehaviour
     {
         [SerializeField] private GameObject panel;
-        [SerializeField] private Text bodyText;
-        [SerializeField] private VanCargo cargo;
+        [SerializeField] private DeliveryRoute route;
+        [SerializeField] private ManifestRow[] rows;
+        [SerializeField] private Text timeText;
+        [SerializeField] private Text finesText;
+        [SerializeField] private Text fineListText;
+        [SerializeField] private Text netText;
 
         private GameSession session;
-        private bool isOpen;
+
+        public bool IsOpen { get; private set; }
 
         private void Start()
         {
@@ -31,7 +38,7 @@ namespace UnfitExpress.UI
                 session.RunEnded -= HandleRunEnded;
             }
 
-            if (isOpen)
+            if (IsOpen)
             {
                 CursorLock.Release();
             }
@@ -40,24 +47,29 @@ namespace UnfitExpress.UI
         private void Update()
         {
             Keyboard keyboard = Keyboard.current;
-            if (keyboard == null || session.IsEnded)
+            if (keyboard == null || !session.AcceptsInput)
             {
                 return;
             }
 
             if (keyboard.tabKey.wasPressedThisFrame || keyboard.mKey.wasPressedThisFrame)
             {
-                SetOpen(!isOpen);
+                SetOpen(!IsOpen);
                 if (AudioManager.Instance != null)
                 {
                     AudioManager.Instance.Play2D(SoundId.UIClick);
                 }
             }
 
-            if (isOpen)
+            if (IsOpen)
             {
-                bodyText.text = BuildText();
+                Refresh();
             }
+        }
+
+        public void Close()
+        {
+            SetOpen(false);
         }
 
         private void HandleRunEnded(RunSummary summary)
@@ -67,12 +79,12 @@ namespace UnfitExpress.UI
 
         private void SetOpen(bool open)
         {
-            if (open == isOpen)
+            if (open == IsOpen)
             {
                 return;
             }
 
-            isOpen = open;
+            IsOpen = open;
             panel.SetActive(open);
             if (open)
             {
@@ -84,19 +96,27 @@ namespace UnfitExpress.UI
             }
         }
 
-        private string BuildText()
+        private void Refresh()
         {
-            var builder = new StringBuilder();
-            foreach (CargoItem item in CargoItem.All)
+            CargoItem next = route.Next;
+            for (int i = 0; i < rows.Length && i < CargoItem.All.Count; i++)
             {
-                string check = item.State == CargoState.Delivered ? "[x]" : "[  ]";
-                builder.AppendLine($"{check}  {item.DisplayName}  ({item.WeightKg:0} kg, x{item.DamageMultiplier:0.0} dmg)  ->  {item.Destination.DoorstepName}   ${item.Payout}   {Mathf.RoundToInt(item.HealthFraction * 100f)}%");
+                CargoItem item = CargoItem.All[i];
+                rows[i].Show(item, item == next, route.DistanceTo(item));
             }
 
-            builder.AppendLine();
-            builder.AppendLine($"Van cargo: {cargo.LoadedCount}/{cargo.Capacity}");
-            builder.AppendLine("Tab / M: close");
-            return builder.ToString();
+            timeText.text = UiFormat.Clock(session.TimeRemaining);
+            finesText.text = UiFormat.Money(-session.Fines);
+            netText.text = UiFormat.Money(session.NetSoFar);
+            netText.color = session.NetSoFar < 0 ? UiTheme.StampRed : UiTheme.Ink;
+
+            var builder = new StringBuilder();
+            foreach (KeyValuePair<string, int> line in FineSummary.Build(session.Infractions))
+            {
+                builder.AppendLine($"{line.Key} {UiFormat.Money(-line.Value)}");
+            }
+
+            fineListText.text = builder.Length > 0 ? builder.ToString() : "None yet";
         }
     }
 }
