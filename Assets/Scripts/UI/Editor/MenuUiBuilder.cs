@@ -103,17 +103,28 @@ namespace UnfitExpress.UI.EditorTools
         {
             RectTransform root = CardboardScreen("Credits", out SubScreen screen);
             RectTransform sheet = Sheet(root, "Credits", 110f, 64f, 1060f, 584f, -0.6f);
-            Label(sheet, "Sender", 26f, 125f, 380f, 20f, "Sender", Caption, 16f, UiTheme.Ink);
-            Label(sheet, "Name 1", 26f, 151f, 400f, 48f, "Yakup Ramin", Heavy, 50f, UiTheme.Ink);
-            Label(sheet, "Name 2", 26f, 199f, 400f, 48f, "Abdullayev", Heavy, 50f, UiTheme.Ink);
+            Sender(sheet, 1, 103f, "Yakup Ramin Abdullayev", "github.com/ram1nks");
             string[] roles = { "Gameplay development", "Audio design", "Unity integration" };
             for (int i = 0; i < roles.Length; i++)
             {
-                Label(sheet, roles[i], 26f, 263f + 28f * i, 380f, 28f, roles[i], Body, 19f, UiTheme.Ink);
+                Label(sheet, roles[i], 26f, 179f + 24f * i, 383f, 24f, roles[i], Body, 18f, UiTheme.Ink);
             }
 
-            Label(sheet, "Link", 26f, 361f, 380f, 24f, "github.com/ram1nks", Caption, 18f, UiTheme.Ink);
-            Picture(sheet, "barcode", 26f, 409f, 383f, 66f);
+            Box(sheet, "SenderRule", 0f, 264f, 435f, 5f, UiTheme.Ink);
+            Sender(sheet, 2, 269f, "Ahmet Aydin", "github.com/ahmet-lab34");
+            (string work, string detail)[] works =
+            {
+                ("User interface", "Main menu, pause, settings, manifest, receipt"),
+                ("HUD", "Next stop, timer, minimap, cargo, suspicion"),
+                ("AI residents (local LLM)", "Live conversations with Odete, Tonino and Iris")
+            };
+            for (int i = 0; i < works.Length; i++)
+            {
+                float y = 345f + 52f * i;
+                Label(sheet, works[i].work, 26f, y, 383f, 24f, works[i].work, Body, 18f, UiTheme.Ink);
+                Label(sheet, $"{works[i].work} detail", 26f, y + 24f, 383f, 20f, works[i].detail, Caption, 16f, UiTheme.Ink);
+            }
+
             Box(sheet, "Middle", 435f, 103f, 5f, 414f, UiTheme.Ink);
 
             // The horn's author and licence are still open in README.md.
@@ -134,6 +145,14 @@ namespace UnfitExpress.UI.EditorTools
             Box(sheet, "FootRule", 0f, 517f, 1060f, 5f, UiTheme.Ink);
             Finish(root, screen, sheet, 1060f, 584f);
             return Save(root);
+        }
+
+        /// <summary>Name and link of one person on the credits label.</summary>
+        private static void Sender(Transform sheet, int number, float top, string name, string link)
+        {
+            Label(sheet, $"Sender {number}", 26f, top + 12f, 150f, 20f, $"Sender {number} of 2", Caption, 16f, UiTheme.Ink);
+            Label(sheet, $"Link {number}", 176f, top + 12f, 233f, 20f, link, Caption, 16f, UiTheme.Ink, TextAnchor.MiddleRight);
+            Label(sheet, $"Name {number}", 26f, top + 30f, 383f, 40f, name, Heavy, 36f, UiTheme.Ink);
         }
 
         public static void BuildMainMenuScene(string path, RunFacts facts, AudioManager audioSource, SubScreen howToPrefab, SubScreen settingsPrefab, SubScreen creditsPrefab)

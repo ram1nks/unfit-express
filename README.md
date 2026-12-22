@@ -6,6 +6,7 @@ A physics-driven, single-player logistics comedy game where a lone courier loads
 | Name | Student No | GitHub | Role |
 |---|---|---|---|
 | Yakup Ramin Abdullayev | 240404007 | ram1nks | Gameplay Developer, Audio Design & Unity Integration |
+| Ahmet Aydin | 2404040015 | ahmet-lab34 | UI & HUD Developer, LLM / AI Residents |
 
 ---
 
@@ -71,6 +72,10 @@ Pick up parcels → Load them into the van → Drive to glowing green drop-off z
 | 17 | Traffic fine / damage alert | UI | Game state | Running red light or parcel taking damage (2D Stereo) | Planned | Immediate negative feedback for penalty events | Planned |
 
 ## 8. Credits & Licences
+* **UI, HUD & AI Residents:** Designed and developed by Ahmet Aydin. The HUD, manifest and end screen build on first versions by Yakup Ramin Abdullayev.
+  * **User interface:** Main menu, pause, How to deliver, settings (volume, mouse sensitivity, display and graphics), credits, delivery manifest with city map, and the end-of-run receipt, all in one shipping-label style. Includes the UI artwork and the `Tools > Unfit Express > Build UI` editor tool that generates the screens.
+  * **HUD:** Next-stop card with direction arrow, countdown timer, fine and damage stickers, minimap with road route, cargo condition tags, speed and net-payout panel, suspicion gauge with police warning, key hints, interaction prompts, and adjustable HUD size.
+  * **LLM / AI residents:** Three customers (Odete, Tonino and Iris) the player can talk to, each with their own personality and memory of the conversation, who react to parcel condition, remaining deliveries and fines. Replies stream from a local language model (Ollama, `qwen3.5:4b`), with prewritten lines when the AI is unavailable. Setup is in [`AI_RESIDENTS.md`](AI_RESIDENTS.md).
 * **Own Foley Recordings (`BoxPickup.wav`, `BoxDrop.wav`):** Recorded by Yakup Ramin Abdullayev.
 * **Freesound Assets:**
   * `VanEngineLoop.wav` — *eight-cylinder-engine-idling.wav* by `lumamorph` (Freesound)
