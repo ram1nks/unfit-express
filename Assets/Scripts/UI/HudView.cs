@@ -24,6 +24,10 @@ namespace UnfitExpress.UI
         [SerializeField] private GameObject groups;
         [SerializeField] private ManifestView manifest;
 
+        [Header("Size")]
+        [Tooltip("1 is the size in the design. Everything keeps its corner of the screen.")]
+        [SerializeField, Range(0.5f, 1f)] private float hudScale = 0.7f;
+
         [Header("Next stop")]
         [SerializeField] private RectTransform stopCard;
         [SerializeField] private Text stopCaption;
@@ -72,6 +76,29 @@ namespace UnfitExpress.UI
         private GameSession session;
         private bool stickerIsDamage;
         private int hintCount;
+
+        private void Awake()
+        {
+            ApplyScale();
+        }
+
+        private void OnValidate()
+        {
+            if (Application.isPlaying && groups != null)
+            {
+                ApplyScale();
+            }
+        }
+
+        /// <summary>Shrinks the HUD on an area enlarged to match, so its edges still meet the screen edges.</summary>
+        private void ApplyScale()
+        {
+            var area = (RectTransform)groups.transform;
+            float half = 0.5f / hudScale;
+            area.anchorMin = Vector2.one * (0.5f - half);
+            area.anchorMax = Vector2.one * (0.5f + half);
+            area.localScale = new Vector3(hudScale, hudScale, 1f);
+        }
 
         private void Start()
         {

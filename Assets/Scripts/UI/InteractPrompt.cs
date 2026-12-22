@@ -17,13 +17,13 @@ namespace UnfitExpress.UI
         [SerializeField] private float screenMargin = 30f;
 
         private Camera view;
-        private RectTransform canvas;
+        private RectTransform area;
         private Vector3 worldPoint;
 
         private void Awake()
         {
             view = Camera.main;
-            canvas = (RectTransform)GetComponentInParent<Canvas>().rootCanvas.transform;
+            area = (RectTransform)transform;
             label.gameObject.SetActive(false);
         }
 
@@ -51,7 +51,7 @@ namespace UnfitExpress.UI
             }
 
             Vector3 screen = view.WorldToViewportPoint(worldPoint);
-            Vector2 size = canvas.rect.size;
+            Vector2 size = area.rect.size;
             Vector2 half = label.sizeDelta * 0.5f;
             Vector2 point = screen.z > 0f
                 ? new Vector2((screen.x - 0.5f) * size.x + sideOffset + half.x, (screen.y - 0.5f) * size.y)
