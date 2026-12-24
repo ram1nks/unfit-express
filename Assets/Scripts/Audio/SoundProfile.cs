@@ -33,7 +33,7 @@ namespace UnfitExpress.Audio
             { SoundId.DeliverySuccessChime, new SoundProfile(MixerChannel.SFX, false) },
             { SoundId.FineOrDamageAlert, new SoundProfile(MixerChannel.SFX, false) },
             { SoundId.UIClick, new SoundProfile(MixerChannel.SFX, false) },
-            { SoundId.VanEngineLoop, new SoundProfile(MixerChannel.SFX, true, loop: true, baseVolume: 0.7f) },
+            { SoundId.VanEngineLoop, new SoundProfile(MixerChannel.SFX, true, loop: true, baseVolume: 1f) },
             { SoundId.VehicleHorn, new SoundProfile(MixerChannel.SFX, true) },
             { SoundId.TireScreech, new SoundProfile(MixerChannel.SFX, true, loop: true, baseVolume: 0.7f) },
             { SoundId.VehicleCrash, new SoundProfile(MixerChannel.SFX, true, pitchJitter: 0.08f) },

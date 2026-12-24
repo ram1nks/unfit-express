@@ -687,7 +687,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Drive to the green glow
+  m_Text: Drive to the orange ring
 --- !u!1 &2100624580373297060
 GameObject:
   m_ObjectHideFlags: 0
@@ -802,7 +802,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 165, y: -587.25}
-  m_SizeDelta: {x: 705, y: 34.5}
+  m_SizeDelta: {x: 705, y: 69}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &6941010464404463148
 CanvasRenderer:
@@ -839,13 +839,13 @@ MonoBehaviour:
     m_BestFit: 0
     m_MinSize: 10
     m_MaxSize: 40
-    m_Alignment: 3
+    m_Alignment: 0
     m_AlignByGeometry: 0
     m_RichText: 0
-    m_HorizontalOverflow: 1
+    m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Take the parcel out and set it down in the zone.
+  m_Text: Set it down by the customer. Talk in English and stay polite.
 --- !u!1 &3279581335268160003
 GameObject:
   m_ObjectHideFlags: 0
@@ -924,7 +924,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Carry it to the door
+  m_Text: Hand it over
 --- !u!1 &3287628956006969328
 GameObject:
   m_ObjectHideFlags: 0
@@ -2461,7 +2461,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 165, y: -244.5}
-  m_SizeDelta: {x: 705, y: 34.5}
+  m_SizeDelta: {x: 705, y: 69}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &6493884921473912280
 CanvasRenderer:
@@ -2498,13 +2498,14 @@ MonoBehaviour:
     m_BestFit: 0
     m_MinSize: 10
     m_MaxSize: 40
-    m_Alignment: 3
+    m_Alignment: 0
     m_AlignByGeometry: 0
     m_RichText: 0
-    m_HorizontalOverflow: 1
+    m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Carry all three parcels from the depot to the van.
+  m_Text: Load all three at the depot. At the van press E, then 1, 2 or 3 to take
+    one out.
 --- !u!1 &5410583565612457869
 GameObject:
   m_ObjectHideFlags: 0
@@ -2824,7 +2825,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 165, y: -415.875}
-  m_SizeDelta: {x: 705, y: 34.5}
+  m_SizeDelta: {x: 705, y: 69}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &8172998965312927130
 CanvasRenderer:
@@ -2861,13 +2862,14 @@ MonoBehaviour:
     m_BestFit: 0
     m_MinSize: 10
     m_MaxSize: 40
-    m_Alignment: 3
+    m_Alignment: 0
     m_AlignByGeometry: 0
     m_RichText: 0
-    m_HorizontalOverflow: 1
+    m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Hard turns, braking and crashes damage the cargo.
+  m_Text: Speed builds up to 50, over 40 is fined. Crashes and bumps over 30 hurt
+    cargo.
 --- !u!1 &5727942736114724511
 GameObject:
   m_ObjectHideFlags: 0
@@ -2903,7 +2905,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 165, y: -758.625}
-  m_SizeDelta: {x: 705, y: 34.5}
+  m_SizeDelta: {x: 705, y: 69}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &3344354528812751549
 CanvasRenderer:
@@ -2940,13 +2942,14 @@ MonoBehaviour:
     m_BestFit: 0
     m_MinSize: 10
     m_MaxSize: 40
-    m_Alignment: 3
+    m_Alignment: 0
     m_AlignByGeometry: 0
     m_RichText: 0
-    m_HorizontalOverflow: 1
+    m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Red lights, speeding and hitting people cost money.
+  m_Text: Red light 40, hit a person 120, swearing 100. Deliver all three for Next
+    day.
 --- !u!1 &5842573565530619130
 GameObject:
   m_ObjectHideFlags: 0
@@ -4200,7 +4203,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Suspicion of 40 or more brings the police. Drive calmly.
+  m_Text: 'Suspicion over 60: police chase. If caught, a 15 s stop and an 80 fine.'
 --- !u!1 &7808149857983078714
 GameObject:
   m_ObjectHideFlags: 0
@@ -4800,7 +4803,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Pick up, load, take out, deliver
+  m_Text: Pick up, load, open van, deliver
 --- !u!1 &8273044788273747684
 GameObject:
   m_ObjectHideFlags: 0

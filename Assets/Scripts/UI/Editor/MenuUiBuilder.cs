@@ -31,17 +31,18 @@ namespace UnfitExpress.UI.EditorTools
             RectTransform sheet = Sheet(root, "How to deliver", 90f, 48f, 1100f, 624f, -0.6f);
             (string title, string detail)[] steps =
             {
-                ("Pick up and load", "Carry all three parcels from the depot to the van."),
-                ("Drive to the green glow", "Hard turns, braking and crashes damage the cargo."),
-                ("Carry it to the door", "Take the parcel out and set it down in the zone."),
-                ("Get paid, minus fines", "Red lights, speeding and hitting people cost money.")
+                ("Pick up and load", "Load all three at the depot. At the van press E, then 1, 2 or 3 to take one out."),
+                ("Drive to the orange ring", "Speed builds up to 50, over 40 is fined. Crashes and bumps over 30 hurt cargo."),
+                ("Hand it over", "Set it down by the customer. Talk in English and stay polite."),
+                ("Get paid, minus fines", "Red light 40, hit a person 120, swearing 100. Deliver all three for Next day.")
             };
             for (int i = 0; i < steps.Length; i++)
             {
                 float y = 103f + 114.25f * i;
                 Label(sheet, $"Number {i + 1}", 0f, y, 89f, 111f, (i + 1).ToString(), Heavy, 60f, UiTheme.Ink, TextAnchor.MiddleCenter);
                 Label(sheet, $"Step {i + 1}", 110f, y + 26f, 470f, 34f, steps[i].title, Heavy, 31f, UiTheme.Ink);
-                Label(sheet, $"Detail {i + 1}", 110f, y + 60f, 470f, 23f, steps[i].detail, Caption, 17f, UiTheme.Ink);
+                // Two lines of detail.
+                Label(sheet, $"Detail {i + 1}", 110f, y + 60f, 470f, 46f, steps[i].detail, Caption, 17f, UiTheme.Ink);
                 if (i > 0)
                 {
                     Box(sheet, $"StepRule {i}", 0f, y - 3f, 600f, 3f, UiTheme.Ink);
@@ -55,7 +56,7 @@ namespace UnfitExpress.UI.EditorTools
             (string key, string action)[] keys =
             {
                 ("WASD", "Walk, or drive and steer"), ("Mouse", "Look around on foot"), ("Shift", "Sprint"), ("Space", "Handbrake in the van"),
-                ("E", "Pick up, load, take out, deliver"), ("T", "Talk to a customer, then type"), ("F", "Get in or out of the van"), ("H", "Horn (or left click)"), ("Tab", "Manifest (or M)")
+                ("E", "Pick up, load, open van, deliver"), ("T", "Talk to a customer, then type"), ("F", "Get in or out of the van"), ("H", "Horn (or left click)"), ("Tab", "Manifest (or M)")
             };
             for (int i = 0; i < keys.Length; i++)
             {
@@ -70,7 +71,7 @@ namespace UnfitExpress.UI.EditorTools
             }
 
             Image tip = Box(sheet, "Tip", 0f, 562f, 1100f, 62f, UiTheme.Orange);
-            Label(tip.transform, "Text", 22f, 0f, 800f, 62f, "Suspicion of 40 or more brings the police. Drive calmly.", Body, 19f, UiTheme.Ink);
+            Label(tip.transform, "Text", 22f, 0f, 800f, 62f, "Suspicion over 60: police chase. If caught, a 15 s stop and an 80 fine.", Body, 19f, UiTheme.Ink);
             Box(sheet, "FootRule", 0f, 557f, 1100f, 5f, UiTheme.Ink);
             Finish(root, screen, sheet, 1100f, 624f);
             return Save(root);
@@ -117,7 +118,7 @@ namespace UnfitExpress.UI.EditorTools
             {
                 ("User interface", "Main menu, pause, settings, manifest, receipt"),
                 ("HUD", "Next stop, timer, minimap, cargo, suspicion"),
-                ("AI residents (local LLM)", "Live conversations with Odete, Tonino and Iris")
+                ("AI residents (local LLM)", "Live conversations with six customers")
             };
             for (int i = 0; i < works.Length; i++)
             {
@@ -130,8 +131,8 @@ namespace UnfitExpress.UI.EditorTools
 
             (string sound, string author)[] sounds =
             {
-                ("Box pickup, box drop", "Yakup Ramin Abdullayev"), ("Van engine", "lumamorph, Freesound"), ("Footsteps", "audioninja001, Freesound"),
-                ("City ambience", "be_a_hero_not_a_patriot, Freesound"), ("Interface click", "packsmithy, Freesound"), ("Vehicle horn", "14FValtrovaT, CC BY-NC 3.0, Freesound")
+                ("Box pickup, box drop", "Yakup Ramin Abdullayev"), ("Van engine", "Lumamorph, CC BY 4.0, Freesound"), ("Footsteps", "audioninja001, Freesound"),
+                ("City ambience", "be_a_hero_not_a_patriot, Freesound"), ("Interface click", "packsmithy, CC BY 4.0, Freesound"), ("Vehicle horn", "14FValtrovaT, CC BY-NC 3.0, Freesound")
             };
             Label(sheet, "Sounds", 466f, 121f, 300f, 30f, "Sounds", Heavy, 29f, UiTheme.Ink);
             for (int i = 0; i < sounds.Length; i++)
@@ -147,6 +148,9 @@ namespace UnfitExpress.UI.EditorTools
                 "Also from Freesound, edited: caseymoura, warehouse (CC BY 3.0); YleArkisto, van door; klankbeeld and thanvannispen, shouts (CC BY 4.0)",
                 Caption, 16f, UiTheme.Ink);
             Box(sheet, "FootRule", 0f, 517f, 1060f, 5f, UiTheme.Ink);
+            Label(sheet, "Courses", 26f, 527f, 840f, 50f,
+                "Game Design Studio: team project by Yakup Ramin Abdullayev and Ahmet Aydin.\nGame Audio Design: solo audio work by Yakup Ramin Abdullayev.",
+                Caption, 16f, UiTheme.Ink);
             Finish(root, screen, sheet, 1060f, 584f);
             return Save(root);
         }
