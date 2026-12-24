@@ -28,6 +28,8 @@ namespace UnfitExpress.Vehicles
 
         public bool IsDriven { get; private set; }
         public bool IsGrounded { get; private set; }
+        /// <summary>Held by the police: no driving, getting in or getting out.</summary>
+        public bool IsLocked { get; private set; }
         public float Throttle => throttle;
         public float Steer => steer;
         public bool Handbrake => handbrake;
@@ -76,10 +78,18 @@ namespace UnfitExpress.Vehicles
             }
         }
 
+        public void SetLocked(bool locked)
+        {
+            IsLocked = locked;
+            throttle = 0f;
+            steer = 0f;
+            handbrake = locked;
+        }
+
         private void ReadInput()
         {
             Keyboard keyboard = Keyboard.current;
-            if (!IsDriven || keyboard == null)
+            if (!IsDriven || IsLocked || keyboard == null)
             {
                 return;
             }

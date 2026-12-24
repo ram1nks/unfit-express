@@ -123,6 +123,8 @@ namespace UnfitExpress.UI
             }
         }
 
+        private PoliceChase chase;
+
         private void Update()
         {
             bool visible = !manifest.IsOpen && session.AcceptsInput;
@@ -276,6 +278,29 @@ namespace UnfitExpress.UI
             }
         }
 
+        /// <summary>The police strip warns at first, then says what the police are doing.</summary>
+        private bool ShowPoliceStrip(GameObject strip, SuspicionMeter meter)
+        {
+            if (chase == null)
+            {
+                chase = FindFirstObjectByType<PoliceChase>();
+            }
+
+            string status = chase != null ? chase.Status : null;
+            bool visible = meter.PoliceAlert || status != null;
+            strip.SetActive(visible);
+            if (visible)
+            {
+                Text label = strip.GetComponentInChildren<Text>();
+                if (label != null)
+                {
+                    label.text = status ?? "Police alerted. Slow down.";
+                }
+            }
+
+            return visible;
+        }
+
         private void UpdatePanel(bool driving)
         {
             drivingPanel.gameObject.SetActive(driving);
@@ -288,8 +313,7 @@ namespace UnfitExpress.UI
             if (!driving)
             {
                 footGauge.Show(meter);
-                footPoliceStrip.SetActive(meter.PoliceAlert);
-                SetHeight(footPanel, meter.PoliceAlert ? footAlertHeight : footHeight);
+                SetHeight(footPanel, ShowPoliceStrip(footPoliceStrip, meter) ? footAlertHeight : footHeight);
                 return;
             }
 
@@ -297,8 +321,7 @@ namespace UnfitExpress.UI
             speedText.text = $"{speed * 3.6f:0}";
             speedText.color = speed > SpeedingMonitor.SpeedLimit ? UiTheme.StampRed : UiTheme.Ink;
             drivingGauge.Show(meter);
-            policeStrip.SetActive(meter.PoliceAlert);
-            SetHeight(drivingPanel, meter.PoliceAlert ? drivingAlertHeight : drivingHeight);
+            SetHeight(drivingPanel, ShowPoliceStrip(policeStrip, meter) ? drivingAlertHeight : drivingHeight);
         }
 
         private static void SetHeight(RectTransform panel, float height)
@@ -370,7 +393,10 @@ namespace UnfitExpress.UI
             {
                 AddHint("Space", "Brake");
                 AddHint("H", "Horn");
-                AddHint("F", "Exit van");
+                if (!van.IsLocked)
+                {
+                    AddHint("F", "Exit van");
+                }
             }
             else
             {
@@ -382,7 +408,7 @@ namespace UnfitExpress.UI
                         AddHint("E", "Put down");
                     }
                 }
-                else if (Vector3.Distance(carry.transform.position, van.transform.position) <= enterRange)
+                else if (!van.IsLocked && Vector3.Distance(carry.transform.position, van.transform.position) <= enterRange)
                 {
                     AddHint("F", "Drive");
                 }

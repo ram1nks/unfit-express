@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin
 using System;
 using UnityEngine;
 
@@ -43,6 +44,14 @@ namespace UnfitExpress.Gameplay
             Value = Mathf.Clamp(Value + amount, 0, maxValue);
             decayTimer = decayInterval;
             Refresh();
+        }
+
+        /// <summary>The ticket is paid: the police lose interest at once.</summary>
+        public void Clear()
+        {
+            Value = 0;
+            PoliceAlert = false;
+            Changed?.Invoke();
         }
 
         private void Update()

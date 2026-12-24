@@ -199778,6 +199778,7 @@ GameObject:
   - component: {fileID: 1973325853}
   - component: {fileID: 1973325852}
   - component: {fileID: 1973325851}
+  - component: {fileID: 1973325855}
   m_Layer: 0
   m_Name: GameSystems
   m_TagString: Untagged
@@ -199845,6 +199846,30 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1973325855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1973325850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc2b975d0bf11064f8e04ca8b3a39ae9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnfitExpress.Gameplay.PoliceChase
+  meter: {fileID: 1973325853}
+  van: {fileID: 6485886780193643556}
+  policeCarPrefab: {fileID: 6452039197999972492, guid: 813df9801c30e63479934f054db68d12, type: 3}
+  officerPrefab: {fileID: 6666370650198795433, guid: 7c7c0c64e1d43174a9ab92c41a3e897c, type: 3}
+  officerAnimator: {fileID: 9100000, guid: 3a197a1db0fdbc4428de8f26dbcfa126, type: 2}
+  chaseAbove: 60
+  policeSpeed: 19
+  spawnDistance: 35
+  catchDistance: 10
+  stopGap: 6.5
+  officerSpeed: 2.2
+  ticketSeconds: 15
 --- !u!1 &1973408101
 GameObject:
   m_ObjectHideFlags: 0

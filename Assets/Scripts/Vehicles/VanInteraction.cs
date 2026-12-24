@@ -31,7 +31,7 @@ namespace UnfitExpress.Vehicles
                 return;
             }
 
-            if (keyboard.fKey.wasPressedThisFrame)
+            if (keyboard.fKey.wasPressedThisFrame && !van.IsLocked)
             {
                 ToggleVan();
             }
