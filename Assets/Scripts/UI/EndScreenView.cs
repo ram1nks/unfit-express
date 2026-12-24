@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin
 // Edited with Claude and Ramin: added customer penalty lines to the receipt
 using System.Collections;
 using System.Collections.Generic;
@@ -35,6 +36,8 @@ namespace UnfitExpress.UI
         [SerializeField] private float stampScale = 1.6f;
 
         private GameSession session;
+        private Button continueButton;
+        private int money;
 
         private void Start()
         {
@@ -56,6 +59,12 @@ namespace UnfitExpress.UI
         private void Update()
         {
             Keyboard keyboard = Keyboard.current;
+            if (panel.activeSelf && continueButton != null && keyboard != null && keyboard.cKey.wasPressedThisFrame)
+            {
+                Continue();
+                return;
+            }
+
             if (panel.activeSelf && keyboard != null && keyboard.rKey.wasPressedThisFrame)
             {
                 if (AudioManager.Instance != null)
@@ -71,9 +80,17 @@ namespace UnfitExpress.UI
         {
             bool success = summary.Total > 0 && summary.Delivered >= summary.Total;
             int missing = summary.Total - summary.Delivered;
+            string place = session.CarriesMoney ? "Porto Transit, day two" : "Porto Transit";
             subtitleText.text = success
-                ? $"Porto Transit, {UiFormat.Clock(session.TimeRemaining)} left on the clock"
-                : "Porto Transit, out of time";
+                ? $"{place}, {UiFormat.Clock(session.TimeRemaining)} left on the clock"
+                : $"{place}, out of time";
+            money = summary.Net;
+
+            // The next level opens only to a courier who delivered everything.
+            if (success && !string.IsNullOrEmpty(session.NextScene) && continueButton == null)
+            {
+                AddContinueButton();
+            }
             deliveredNote.text = $"technically, all {UiFormat.Count(summary.Total)}";
             returnNote.text = summary.Delivered == 0
                 ? "nothing made it"
@@ -88,8 +105,41 @@ namespace UnfitExpress.UI
             StartCoroutine(Reveal(success ? deliveredStamp : returnStamp));
         }
 
+        /// <summary>A copy of the restart button, placed above it, so the built UI needs no rebuilding.</summary>
+        private void AddContinueButton()
+        {
+            continueButton = Instantiate(restartButton, restartButton.transform.parent);
+            continueButton.name = "Continue";
+            var rect = (RectTransform)continueButton.transform;
+            rect.anchoredPosition += Vector2.up * (rect.sizeDelta.y + 15f);
+            foreach (Text label in continueButton.GetComponentsInChildren<Text>(true))
+            {
+                label.text = label.text.Length > 1 ? "Next day" : "C";
+            }
+
+            continueButton.onClick = new Button.ButtonClickedEvent();
+            continueButton.onClick.AddListener(Continue);
+        }
+
+        private void Continue()
+        {
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.Play2D(SoundId.UIClick);
+            }
+
+            Wallet.Keep(money);
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(session.NextScene);
+        }
+
         private void WriteLines(RunSummary summary)
         {
+            if (session.CarriesMoney)
+            {
+                AddLine(parcelLines, "Carried from day one", UiFormat.Money(summary.Carried), summary.Carried < 0);
+            }
+
             foreach (CargoItem item in CargoItem.All)
             {
                 bool delivered = item.State == CargoState.Delivered;

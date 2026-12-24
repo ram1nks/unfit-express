@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin
 // Edited with Claude and Ramin: added customer penalties to the score
 using System;
 using System.Collections.Generic;
@@ -13,6 +14,12 @@ namespace UnfitExpress.Gameplay
         [SerializeField] private int timeBonusPerSecond = 2;
         [SerializeField] private SuspicionMeter suspicion;
 
+        [Header("Progression")]
+        [Tooltip("The scene that follows once every parcel is delivered. Empty on the last level.")]
+        [SerializeField] private string nextScene = string.Empty;
+        [Tooltip("Starts with the money kept from the level before.")]
+        [SerializeField] private bool carriesMoney;
+
         private readonly List<CargoItem> delivered = new List<CargoItem>();
         private readonly List<Infraction> infractions = new List<Infraction>();
         private readonly List<CustomerPenalty> customerPenalties = new List<CustomerPenalty>();
@@ -20,6 +27,9 @@ namespace UnfitExpress.Gameplay
 
         public static GameSession Instance { get; private set; }
 
+        public string NextScene => nextScene;
+        public bool CarriesMoney => carriesMoney;
+        public int CarriedMoney { get; private set; }
         public float TimeRemaining { get; private set; }
         public int Fines { get; private set; }
         public int CustomerPenaltyTotal { get; private set; }
@@ -43,7 +53,7 @@ namespace UnfitExpress.Gameplay
         {
             get
             {
-                int net = -Fines - CustomerPenaltyTotal;
+                int net = CarriedMoney - Fines - CustomerPenaltyTotal;
                 foreach (CargoItem item in delivered)
                 {
                     net += item.Payout - DamageCost(item);
@@ -62,6 +72,7 @@ namespace UnfitExpress.Gameplay
         private void Awake()
         {
             Instance = this;
+            CarriedMoney = carriesMoney ? Wallet.Balance : 0;
             Time.timeScale = 1f;
             TimeRemaining = runDuration;
             CursorLock.Reset();
@@ -206,7 +217,7 @@ namespace UnfitExpress.Gameplay
 
             bool allDelivered = totalDeliveries > 0 && delivered.Count >= totalDeliveries;
             int timeBonus = allDelivered ? Mathf.FloorToInt(TimeRemaining) * timeBonusPerSecond : 0;
-            return new RunSummary(delivered.Count, totalDeliveries, basePayout, timeBonus, damage, Fines, CustomerPenaltyTotal);
+            return new RunSummary(delivered.Count, totalDeliveries, basePayout, timeBonus, damage, Fines, CustomerPenaltyTotal, CarriedMoney);
         }
     }
 }

@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin
 using UnfitExpress.Gameplay;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -31,7 +32,11 @@ namespace UnfitExpress.UI
             Time.timeScale = 1f;
             CursorLock.Reset();
             CursorLock.Acquire();
-            startButton.onClick.AddListener(() => SceneManager.LoadScene(GameScene));
+            startButton.onClick.AddListener(() =>
+            {
+                Wallet.Reset();
+                SceneManager.LoadScene(GameScene);
+            });
             howToButton.onClick.AddListener(() => Open(howToScreen));
             settingsButton.onClick.AddListener(() => Open(settingsScreen));
             creditsButton.onClick.AddListener(() => Open(creditsScreen));

@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin
 // Edited with Claude and Ramin: added customer penalties to the Net Payout
 namespace UnfitExpress.Gameplay
 {
@@ -10,9 +11,10 @@ namespace UnfitExpress.Gameplay
         public int DamageDeduction { get; }
         public int Fines { get; }
         public int CustomerPenalties { get; }
-        public int Net => BasePayout + TimeBonus - DamageDeduction - Fines - CustomerPenalties;
+        public int Carried { get; }
+        public int Net => Carried + BasePayout + TimeBonus - DamageDeduction - Fines - CustomerPenalties;
 
-        public RunSummary(int delivered, int total, int basePayout, int timeBonus, int damageDeduction, int fines, int customerPenalties)
+        public RunSummary(int delivered, int total, int basePayout, int timeBonus, int damageDeduction, int fines, int customerPenalties, int carried = 0)
         {
             Delivered = delivered;
             Total = total;
@@ -21,6 +23,7 @@ namespace UnfitExpress.Gameplay
             DamageDeduction = damageDeduction;
             Fines = fines;
             CustomerPenalties = customerPenalties;
+            Carried = carried;
         }
     }
 }
