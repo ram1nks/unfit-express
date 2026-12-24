@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin
 using System.IO;
 using System.Text;
 using UnfitExpress.Trailer;
@@ -40,6 +41,8 @@ public static class TrailerRecording
         }
 
         SessionState.SetBool(Flag, true);
+        // The trailer plays in the open scene, not from the main menu.
+        UnityEditor.SceneManagement.EditorSceneManager.playModeStartScene = null;
         EditorApplication.EnterPlaymode();
     }
 
