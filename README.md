@@ -29,23 +29,9 @@ In **Unfit Express**, you play as an overworked courier racing against the clock
 ## 3. Core Loop
 Load parcels at the depot → Drive to the customer (watching lights, speed, bumps and pedestrians) → Take the right parcel out of the van → Set it down by the customer and, if you like, chat → Read the receipt → Next day.
 
-## 4. Getting Started
-
-### Requirements
-* Unity **6000.3.19f1** (Unity 6.3), Universal Render Pipeline 17.3.0.
-* Git on the PATH: one editor package (`com.coplaydev.unity-mcp`) is fetched from GitHub when the project opens.
-* Main packages: Input System 1.19.0, Unity UI 2.0.0, Recorder 5.1.8 (trailer tool).
-* Optional, for talking residents: [Ollama](https://ollama.com/download) with `qwen3.5:4b`.
-
-### Play in the editor
-1. Open the project folder in Unity Hub with the version above.
-2. Press **Play**. The game starts from the Main Menu whichever scene is open.
-3. To play the open scene directly, untick `Tools > Unfit Express > Play From Main Menu`.
-
-### Build
-1. `File > Build Profiles`, choose Windows (or your platform).
-2. Check the scene list is in this order: `MainMenu`, `PortoTransit` (day one), `PortoTransit_Level2` (day two).
-3. Press **Build**.
+## 4. How to Run
+1. **Play the build:** TODO: add the download link. Unzip it and run the `.exe`; the game starts at the Main Menu.
+2. **Or open the project** in Unity **6000.3.19f1** and press **Play**.
 
 ### Talking residents (local LLM)
 Customers are voiced by a language model that runs on your own computer. It is free, needs no key and works offline once downloaded.
@@ -183,6 +169,25 @@ All project sounds are 48 kHz / 16-bit WAV, peak -1 dB, named `category_object_a
 
 CC BY 3.0: <https://creativecommons.org/licenses/by/3.0/>. CC BY 4.0: <https://creativecommons.org/licenses/by/4.0/>.
 
+### Art assets
+All 3D packs are free packs from the Unity Asset Store, used under the [Standard Unity Asset Store EULA](https://unity.com/legal/as-terms).
+
+| Pack | Publisher | Licence | In the game |
+|---|---|---|---|
+| [Low Poly Houses Free Pack](https://assetstore.unity.com/packages/slug/243926) | Palmov Island | Unity Asset Store EULA | Yes |
+| [Low Poly Environment](https://assetstore.unity.com/packages/slug/315184) | Sky Den Games | Unity Asset Store EULA | Yes |
+| [Low Poly Character Collection 3](https://assetstore.unity.com/packages/slug/388758) | Hodaart | Unity Asset Store EULA | Yes |
+| [FREE Cartoon Car Pack - Simple Vehicles](https://assetstore.unity.com/packages/slug/282425) | OlyPoly | Unity Asset Store EULA | Yes |
+| [Free Pack - Boxes](https://assetstore.unity.com/packages/slug/422134) | PolyOne Studio | Unity Asset Store EULA | Yes |
+| [Low Poly Factory Machine Pack Demo](https://assetstore.unity.com/packages/slug/272637) | EK Studio | Unity Asset Store EULA | No, in the project only |
+| [Low Poly Wind](https://assetstore.unity.com/packages/slug/182586) | Nicrom | Unity Asset Store EULA | No, in the project only |
+
+| Font | Author | Licence |
+|---|---|---|
+| Archivo | The Archivo Project Authors | SIL Open Font License 1.1 |
+| Permanent Marker | Font Diner, Inc. | Apache License 2.0 |
+
+The UI artwork in `Assets/UI` was made for this project.
 ## 11. Known Bugs and Limits
 * Hitting a kerb side-on counts as a crash and can damage the cargo.
 * The police car has no collision: it can pass through vehicles and objects.

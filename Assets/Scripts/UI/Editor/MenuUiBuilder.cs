@@ -104,7 +104,7 @@ namespace UnfitExpress.UI.EditorTools
         public static SubScreen BuildCredits()
         {
             RectTransform root = CardboardScreen("Credits", out SubScreen screen);
-            RectTransform sheet = Sheet(root, "Credits", 110f, 64f, 1060f, 584f, -0.6f);
+            RectTransform sheet = Sheet(root, "Credits", 110f, 24f, 1060f, 664f, -0.6f);
             Sender(sheet, 1, 103f, "Yakup Ramin Abdullayev", "github.com/ram1nks");
             string[] roles = { "Gameplay development", "Audio design", "Unity integration" };
             for (int i = 0; i < roles.Length; i++)
@@ -151,7 +151,11 @@ namespace UnfitExpress.UI.EditorTools
             Label(sheet, "Courses", 26f, 527f, 840f, 50f,
                 "Game Design Studio: team project by Yakup Ramin Abdullayev and Ahmet Aydin.\nGame Audio Design: solo audio work by Yakup Ramin Abdullayev.",
                 Caption, 16f, UiTheme.Ink);
-            Finish(root, screen, sheet, 1060f, 584f);
+            Box(sheet, "AssetsRule", 0f, 584f, 1060f, 5f, UiTheme.Ink);
+            Label(sheet, "Assets", 26f, 593f, 880f, 66f,
+                "Unity Asset Store: Low Poly Houses (Palmov Island), Low Poly Environment (Sky Den Games), Characters 3 (Hodaart), Cartoon Cars (OlyPoly), Boxes (PolyOne Studio), Factory Machines (EK Studio), Low Poly Wind (Nicrom).\nFonts: Archivo (SIL OFL 1.1), Permanent Marker by Font Diner (Apache 2.0).",
+                Caption, 14f, UiTheme.Ink);
+            Finish(root, screen, sheet, 1060f, 664f);
             return Save(root);
         }
 
