@@ -30,7 +30,7 @@ In **Unfit Express**, you play as an overworked courier racing against the clock
 Load parcels at the depot → Drive to the customer (watching lights, speed, bumps and pedestrians) → Take the right parcel out of the van → Set it down by the customer and, if you like, chat → Read the receipt → Next day.
 
 ## 4. How to Run
-1. **Play the build:** TODO: add the download link. Unzip it and run the `.exe`; the game starts at the Main Menu.
+1. **Play the build:** [Download the Windows build (v1.0)](https://github.com/ram1nks/unfit-express/releases/download/v1.0/UnfitExpress.zip): add the download link. Unzip it and run the `.exe`; the game starts at the Main Menu.
 2. **Or open the project** in Unity **6000.3.19f1** and press **Play**.
 
 ### Talking residents (local LLM)
