@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin
 using UnfitExpress.Audio;
 using UnfitExpress.Gameplay;
 using UnfitExpress.Player;
@@ -15,7 +16,9 @@ namespace UnfitExpress.Cargo
             Deliver,
             WrongAddress,
             Load,
-            Drop
+            Drop,
+            OpenVan,
+            CloseVan
         }
 
         [SerializeField] private Transform carryAnchor;
@@ -26,6 +29,58 @@ namespace UnfitExpress.Cargo
         [SerializeField] private float weightSlowdownPerKg = 0.005f;
 
         public CargoItem Held { get; private set; }
+
+        /// <summary>The list of parcels in the van is open and waits for a number.</summary>
+        public bool ChoosingCargo { get; private set; }
+
+        private bool CanTakeFromVan => Held == null && van.LoadedCount > 0 && van.IsWithinReach(transform.position);
+
+        private void Update()
+        {
+            // Walking away closes the list.
+            if (ChoosingCargo && !CanTakeFromVan)
+            {
+                ChoosingCargo = false;
+            }
+        }
+
+        private void OnDisable()
+        {
+            ChoosingCargo = false;
+        }
+
+        /// <summary>A parcel keeps its number whatever else is in the van: lightest is 1.</summary>
+        public static int NumberOf(CargoItem item)
+        {
+            for (int i = 0; i < CargoItem.All.Count; i++)
+            {
+                if (CargoItem.All[i] == item)
+                {
+                    return i + 1;
+                }
+            }
+
+            return 0;
+        }
+
+        /// <summary>Takes the parcel with this number out of the van, if the list is open and it is in there.</summary>
+        public bool TakeFromVan(int number)
+        {
+            if (!ChoosingCargo || !CanTakeFromVan || number < 1 || number > CargoItem.All.Count)
+            {
+                return false;
+            }
+
+            CargoItem item = CargoItem.All[number - 1];
+            if (item.State != CargoState.InVan)
+            {
+                return false;
+            }
+
+            ChoosingCargo = false;
+            PickUp(item);
+            return true;
+        }
 
         public ActionKind Resolve(out CargoItem target, out DeliveryZone zone)
         {
@@ -45,8 +100,19 @@ namespace UnfitExpress.Cargo
                 return van.IsWithinReach(position) && van.HasFreeSlot ? ActionKind.Load : ActionKind.Drop;
             }
 
-            target = NearestPickup(position);
-            return target != null ? ActionKind.PickUp : ActionKind.None;
+            if (ChoosingCargo && CanTakeFromVan)
+            {
+                return ActionKind.CloseVan;
+            }
+
+            // A parcel lying within reach comes first, otherwise the van's list.
+            target = NearestLoose(position);
+            if (target != null)
+            {
+                return ActionKind.PickUp;
+            }
+
+            return CanTakeFromVan ? ActionKind.OpenVan : ActionKind.None;
         }
 
         public string GetPrompt()
@@ -55,8 +121,11 @@ namespace UnfitExpress.Cargo
             switch (action)
             {
                 case ActionKind.PickUp:
-                    string verb = target.State == CargoState.InVan ? "Take" : "Pick up";
-                    return $"[E] {verb} {target.DisplayName} ({target.WeightKg:0} kg)";
+                    return $"[E] Pick up {target.DisplayName} ({target.WeightKg:0} kg)";
+                case ActionKind.OpenVan:
+                    return "[E] Open van";
+                case ActionKind.CloseVan:
+                    return "[E] Close";
                 case ActionKind.Deliver:
                     return $"[E] Deliver to {zone.DoorstepName}";
                 case ActionKind.WrongAddress:
@@ -76,7 +145,14 @@ namespace UnfitExpress.Cargo
             switch (action)
             {
                 case ActionKind.PickUp:
+                    ChoosingCargo = false;
                     PickUp(target);
+                    return true;
+                case ActionKind.OpenVan:
+                    ChoosingCargo = true;
+                    return true;
+                case ActionKind.CloseVan:
+                    ChoosingCargo = false;
                     return true;
                 case ActionKind.Deliver:
                     Deliver(zone);
@@ -163,27 +239,20 @@ namespace UnfitExpress.Cargo
             return null;
         }
 
-        private CargoItem NearestPickup(Vector3 position)
+        private CargoItem NearestLoose(Vector3 position)
         {
             CargoItem best = null;
-            float bestDistance = float.MaxValue;
-            bool nearVan = van.IsWithinReach(position);
+            float bestDistance = pickupRange;
 
             foreach (CargoItem item in CargoItem.All)
             {
-                if (item.State == CargoState.Delivered || item.State == CargoState.Carried)
-                {
-                    continue;
-                }
-
-                if (item.State == CargoState.InVan && !nearVan)
+                if (item.State != CargoState.Loose)
                 {
                     continue;
                 }
 
                 float distance = Vector3.Distance(position, item.transform.position);
-                bool reachable = item.State == CargoState.InVan || distance <= pickupRange;
-                if (reachable && distance < bestDistance)
+                if (distance <= bestDistance)
                 {
                     best = item;
                     bestDistance = distance;

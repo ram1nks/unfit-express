@@ -1,5 +1,7 @@
+// Written with Claude; edited by Ramin
 using UnfitExpress.Audio;
 using UnfitExpress.Vehicles;
+using UnfitExpress.World;
 using UnityEngine;
 
 namespace UnfitExpress.Cargo
@@ -9,25 +11,14 @@ namespace UnfitExpress.Cargo
     {
         [SerializeField] private Transform[] slotAnchors;
         [SerializeField] private float reachRadius = 4.8f;
-        [SerializeField] private float hardBrakeDeceleration = 13f;
-        [SerializeField] private float hardBrakeMinSpeed = 5f;
-        [SerializeField] private float hardBrakeDamage = 4f;
-        [SerializeField] private float sharpTurnLateralSpeed = 2.2f;
-        [SerializeField] private float sharpTurnMinSpeed = 6f;
-        [SerializeField] private float sharpTurnDamage = 1.5f;
-        [SerializeField] private float bumpVerticalKick = 0.45f;
-        [SerializeField] private float bumpDamage = 3f;
-        [SerializeField] private float crashSpeedThreshold = 2.5f;
-        [SerializeField] private float crashDamagePerSpeed = 1.4f;
+        [SerializeField] private float crashSpeedThreshold = 3.5f;
+        [SerializeField] private float crashDamagePerSpeed = 2.5f;
+        [SerializeField] private float bumpDamage = 4f;
+        [SerializeField] private float bumpDamagePerSpeed = 1.5f;
         [SerializeField] private float eventCooldown = 0.5f;
 
         private VanController van;
-        private Rigidbody body;
         private CargoItem[] occupants;
-        private float previousForward;
-        private float previousVertical;
-        private float nextBrakeTime;
-        private float nextTurnTime;
         private float nextBumpTime;
         private float nextCrashTime;
         private float nextScrapeTime;
@@ -39,41 +30,48 @@ namespace UnfitExpress.Cargo
         private void Awake()
         {
             van = GetComponent<VanController>();
-            body = GetComponent<Rigidbody>();
             occupants = new CargoItem[slotAnchors.Length];
-        }
-
-        private void FixedUpdate()
-        {
-            Vector3 velocity = body.linearVelocity;
-            float forward = Vector3.Dot(velocity, transform.forward);
-            float lateral = Vector3.Dot(velocity, transform.right);
-
-            if (van.IsDriven && LoadedCount > 0)
-            {
-                EvaluateDrivingDamage(forward, lateral, velocity.y);
-            }
-
-            previousForward = forward;
-            previousVertical = velocity.y;
         }
 
         private void OnCollisionEnter(Collision collision)
         {
-            if (LoadedCount == 0 || Time.time < nextCrashTime)
+            // Speed bumps have their own rule, see CrossBump.
+            if (LoadedCount == 0 || Time.time < nextCrashTime || collision.collider.GetComponent<SpeedBump>() != null)
             {
                 return;
             }
 
-            ContactPoint contact = collision.GetContact(0);
-            float impactSpeed = Mathf.Abs(Vector3.Dot(collision.relativeVelocity, contact.normal));
-            if (contact.normal.y > 0.3f || impactSpeed < crashSpeedThreshold)
+            // Only hits from the side count. Road, ground and the top of a curb push upwards.
+            float impactSpeed = 0f;
+            for (int i = 0; i < collision.contactCount; i++)
+            {
+                Vector3 normal = collision.GetContact(i).normal;
+                if (normal.y <= 0.3f)
+                {
+                    impactSpeed = Mathf.Max(impactSpeed, Mathf.Abs(Vector3.Dot(collision.relativeVelocity, normal)));
+                }
+            }
+
+            if (impactSpeed <= crashSpeedThreshold)
             {
                 return;
             }
 
             nextCrashTime = Time.time + eventCooldown;
-            DamageAll(impactSpeed * crashDamagePerSpeed);
+            DamageAll((impactSpeed - crashSpeedThreshold) * crashDamagePerSpeed);
+        }
+
+        /// <summary>Called by a speed bump. Only crossing it too fast hurts the cargo.</summary>
+        public void CrossBump(float speed, float safeSpeed)
+        {
+            if (!van.IsDriven || LoadedCount == 0 || speed <= safeSpeed || Time.time < nextBumpTime)
+            {
+                return;
+            }
+
+            // Both axles and a bounce can touch the same bump.
+            nextBumpTime = Time.time + 1f;
+            DamageAll(bumpDamage + (speed - safeSpeed) * bumpDamagePerSpeed);
         }
 
         public bool IsWithinReach(Vector3 point)
@@ -124,30 +122,6 @@ namespace UnfitExpress.Cargo
             }
 
             return lowest;
-        }
-
-        private void EvaluateDrivingDamage(float forward, float lateral, float vertical)
-        {
-            float speed = Mathf.Abs(forward);
-            float deceleration = (previousForward - forward) / Time.fixedDeltaTime;
-
-            if (previousForward > hardBrakeMinSpeed && deceleration > hardBrakeDeceleration && Time.time >= nextBrakeTime)
-            {
-                nextBrakeTime = Time.time + eventCooldown;
-                DamageAll(hardBrakeDamage);
-            }
-
-            if (speed > sharpTurnMinSpeed && Mathf.Abs(lateral) > sharpTurnLateralSpeed && Time.time >= nextTurnTime)
-            {
-                nextTurnTime = Time.time + eventCooldown;
-                DamageAll(sharpTurnDamage);
-            }
-
-            if (speed > 3f && vertical - previousVertical > bumpVerticalKick && Time.time >= nextBumpTime)
-            {
-                nextBumpTime = Time.time + eventCooldown;
-                DamageAll(bumpDamage * Mathf.Clamp(speed / 6f, 0.5f, 2.5f));
-            }
         }
 
         private void DamageAll(float amount)

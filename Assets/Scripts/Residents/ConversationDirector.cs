@@ -1,5 +1,7 @@
+// Written with Claude; edited by Ramin
 // Edited with Claude and Ramin: added damage and profanity penalties, moods and offline fallback
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -31,6 +33,8 @@ namespace UnfitExpress.Residents
         private readonly List<Renderer> hiddenRenderers = new List<Renderer>();
         private readonly List<string> charges = new List<string>();
         private CancellationTokenSource reply;
+        private Coroutine hangUp;
+        private int turkishMessages;
 
         /// <summary>A delivery whose damage has not been charged yet.</summary>
         private Resident unsettled;
@@ -42,6 +46,9 @@ namespace UnfitExpress.Residents
         public Resident Nearby { get; private set; }
 
         public bool IsWaiting => reply != null;
+
+        /// <summary>The resident has had enough and is about to end the conversation.</summary>
+        public bool IsHangingUp => hangUp != null;
         public LocalAiProblem? Problem { get; private set; }
         public Mood? CurrentMood { get; private set; }
 
@@ -113,7 +120,7 @@ namespace UnfitExpress.Residents
         public void Say(string typed)
         {
             string text = ReplyText.FromPlayer(typed);
-            if (Current == null || IsWaiting || text.Length == 0)
+            if (Current == null || IsWaiting || IsHangingUp || text.Length == 0)
             {
                 return;
             }
@@ -121,17 +128,43 @@ namespace UnfitExpress.Residents
             Current.Lines.Add(new SpokenLine(true, text));
 
             // The local filter charges at once, so walking away or a silent model changes nothing.
-            bool profane = ResidentRules.HasProfanity(text);
-            if (profane)
+            if (ResidentRules.HasProfanity(text))
             {
                 FineProfanity();
-                CurrentMood = Mood.Angry;
+                HangUp(text, ResidentRules.ProfanityHangUp());
+                return;
+            }
+
+            bool turkish = ResidentRules.IsTurkish(text);
+            if (turkish && ++turkishMessages > 1)
+            {
+                HangUp(text, ResidentRules.TurkishHangUp());
+                return;
             }
 
             CargoItem parcel = Current.Parcel;
             bool delivered = Current.Zone.Completed;
-            ResidentReply fallback = ResidentRules.ChatFallback(delivered, ResidentPrompt.DamagePercent(parcel), profane);
-            _ = AnswerAsync(Current, text, fallback, true, profane);
+            ResidentReply fallback = ResidentRules.ChatFallback(delivered, ResidentPrompt.DamagePercent(parcel));
+            _ = AnswerAsync(Current, text, fallback, !turkish);
+        }
+
+        /// <summary>A last word without asking the model, a moment to read it, and the conversation ends.</summary>
+        private void HangUp(string said, ResidentReply answer)
+        {
+            Current.History.Add(ChatMessage.Courier(said));
+            Current.History.Add(ChatMessage.Resident(answer.ToJson()));
+            Current.Lines.Add(new SpokenLine(false, answer.Text));
+            CurrentMood = answer.Mood;
+            hangUp = StartCoroutine(LeaveAfterPause());
+            Changed?.Invoke();
+        }
+
+        private IEnumerator LeaveAfterPause()
+        {
+            // Real time, because the run stands still while someone is talking.
+            yield return new WaitForSecondsRealtime(ResidentRules.HangUpSeconds);
+            hangUp = null;
+            Leave();
         }
 
         public void Leave()
@@ -142,6 +175,12 @@ namespace UnfitExpress.Residents
             }
 
             StopReply();
+            if (hangUp != null)
+            {
+                StopCoroutine(hangUp);
+                hangUp = null;
+            }
+
             SettleDamage(0);
             Current = null;
             Problem = null;
@@ -164,7 +203,7 @@ namespace UnfitExpress.Residents
             ResidentReply fallback = ResidentRules.DeliveryFallback(resident.Profile, ResidentPrompt.DamagePercent(parcel));
             unsettled = resident;
             Open(resident);
-            _ = AnswerAsync(resident, ResidentPrompt.Delivered(parcel), fallback, false, false);
+            _ = AnswerAsync(resident, ResidentPrompt.Delivered(parcel), fallback, false);
         }
 
         private void Talk(Resident resident)
@@ -173,7 +212,7 @@ namespace UnfitExpress.Residents
             if (resident.Lines.Count == 0)
             {
                 bool delivered = resident.Zone.Completed;
-                _ = AnswerAsync(resident, ResidentPrompt.WalkedUp(delivered), ResidentRules.GreetingFallback(resident.Profile), false, false);
+                _ = AnswerAsync(resident, ResidentPrompt.WalkedUp(delivered), ResidentRules.GreetingFallback(resident.Profile), false);
             }
         }
 
@@ -183,6 +222,7 @@ namespace UnfitExpress.Residents
             Nearby = null;
             Problem = null;
             CurrentMood = null;
+            turkishMessages = 0;
             charges.Clear();
             GameSession.Instance.BeginConversation();
             player.InputEnabled = false;
@@ -201,7 +241,7 @@ namespace UnfitExpress.Residents
         }
 
         /// <summary>Asks the model for the resident's next line. Without the AI the resident says the preset one.</summary>
-        private async Task AnswerAsync(Resident resident, string message, ResidentReply fallback, bool fromPlayer, bool alreadyFined)
+        private async Task AnswerAsync(Resident resident, string message, ResidentReply fallback, bool finable)
         {
             using var source = new CancellationTokenSource();
             reply = source;
@@ -232,11 +272,12 @@ namespace UnfitExpress.Residents
                 answer = fallback;
             }
 
+            answer = ResidentRules.InEnglish(answer);
             line.Text = answer.Text;
             resident.History.Add(ChatMessage.Resident(answer.ToJson()));
             reply = null;
-            CurrentMood = alreadyFined ? Mood.Angry : answer.Mood;
-            if (fromPlayer && !alreadyFined && answer.Profanity)
+            CurrentMood = answer.Mood;
+            if (finable && answer.Profanity)
             {
                 FineProfanity();
                 CurrentMood = Mood.Angry;

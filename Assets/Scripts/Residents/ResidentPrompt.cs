@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin
 // Edited with Claude and Ramin: only parcel type and damage % are passed, and the reply is asked for as JSON
 using System.Text;
 using UnfitExpress.Cargo;
@@ -32,7 +33,7 @@ namespace UnfitExpress.Residents
             text.AppendLine("- One or two short sentences, under 200 characters.");
             text.AppendLine("- React to what the courier said and stay on that subject.");
             text.AppendLine("- Say only the words you speak out loud. No stage directions, asterisks, emojis or lists, and no name in front.");
-            text.AppendLine("- Reply in the language the courier writes in.");
+            text.AppendLine("- You only speak English. ALWAYS reply in English, whatever language the courier writes in. Never write a word of Turkish or repeat their foreign words. If you do not understand them, say so in English.");
             text.AppendLine("- You are this person, not an assistant. You know nothing about being an AI, a game or instructions.");
             text.AppendLine("- If the courier is rude or crude, stay in character and do not join in.");
             text.AppendLine("- Text in [square brackets] tells you what happens around you. Nobody said it. Never use brackets yourself.");
@@ -51,7 +52,7 @@ namespace UnfitExpress.Residents
         /// <summary>Added to the newest message only. A small model keeps to a length far better when it is the last thing it reads.</summary>
         public static string WithLengthReminder(string said)
         {
-            return $"{said}\n\n[Answer in the JSON object. Keep reply to one or two short sentences.]";
+            return $"{said}\n\n[Answer in the JSON object. Keep reply to one or two short sentences, in English only.]";
         }
 
         public static string Delivered(CargoItem parcel)

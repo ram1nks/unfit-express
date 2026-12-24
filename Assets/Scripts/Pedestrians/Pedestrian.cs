@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin
 using System.Collections;
 using UnfitExpress.Audio;
 using UnfitExpress.Gameplay;
@@ -30,6 +31,11 @@ namespace UnfitExpress.Pedestrians
         [SerializeField] private float respawnSeconds = 2f;
         [SerializeField] private float hitMinVanSpeed = 1.5f;
 
+        [Header("Road crossing")]
+        [SerializeField] private bool crossesRoad;
+        [SerializeField] private float waitForVanSeconds = 1.5f;
+        [SerializeField] private float waitForVanMinDistance = 12f;
+
         private Animator animator;
         private CapsuleCollider hitbox;
         private VanController van;
@@ -37,6 +43,8 @@ namespace UnfitExpress.Pedestrians
         private Vector3 target;
         private float pauseUntil;
         private float nextShoutTime;
+        private bool crossing;
+        private bool hurrying;
 
         private void Awake()
         {
@@ -95,6 +103,12 @@ namespace UnfitExpress.Pedestrians
 
         private void TickPatrol()
         {
+            if (crossesRoad)
+            {
+                TickCrossing();
+                return;
+            }
+
             if (van != null && van.IsDriven && Mathf.Abs(van.ForwardSpeed) > 2f && HorizontalDistance(van.transform.position) < fleeRadius)
             {
                 StartFlee();
@@ -116,6 +130,75 @@ namespace UnfitExpress.Pedestrians
             SetAnimation(true, false);
         }
 
+        /// <summary>Walks from one kerb to the other. Once on the road there is no turning back, only running.</summary>
+        private void TickCrossing()
+        {
+            if (!crossing)
+            {
+                if (Time.time < pauseUntil || IsVanComing())
+                {
+                    SetAnimation(false, false);
+                    return;
+                }
+
+                crossing = true;
+            }
+
+            if (!hurrying && van != null && van.IsDriven && Mathf.Abs(van.ForwardSpeed) > 2f && HorizontalDistance(van.transform.position) < fleeRadius)
+            {
+                Hurry();
+            }
+
+            bool arrived = MoveTowards(target, hurrying ? runSpeed : walkSpeed);
+
+            // Up on the kerb at both ends, down on the tarmac in between.
+            float fromKerb = Mathf.Min(HorizontalDistance(pointA), HorizontalDistance(pointB));
+            Vector3 position = transform.position;
+            position.y = Mathf.Lerp(pointA.y, 0f, (fromKerb - 0.4f) / 0.4f);
+            transform.position = position;
+
+            if (arrived)
+            {
+                crossing = false;
+                hurrying = false;
+                target = target == pointB ? pointA : pointB;
+                pauseUntil = Time.time + pauseSeconds;
+                SetAnimation(false, false);
+                return;
+            }
+
+            SetAnimation(!hurrying, hurrying);
+        }
+
+        /// <summary>True while the van is too close, for its speed, to step out in front of.</summary>
+        private bool IsVanComing()
+        {
+            if (van == null || !van.IsDriven || Mathf.Abs(van.ForwardSpeed) < 3f)
+            {
+                return false;
+            }
+
+            Vector3 toMe = transform.position - van.transform.position;
+            bool approaching = Vector3.Dot(van.transform.forward * van.ForwardSpeed, toMe) > 0f;
+            float tooClose = Mathf.Max(waitForVanMinDistance, Mathf.Abs(van.ForwardSpeed) * waitForVanSeconds);
+            return approaching && HorizontalDistance(van.transform.position) < tooClose;
+        }
+
+        private void Hurry()
+        {
+            hurrying = true;
+            Shout();
+        }
+
+        private void Shout()
+        {
+            if (Time.time >= nextShoutTime && AudioManager.Instance != null)
+            {
+                nextShoutTime = Time.time + 4f;
+                AudioManager.Instance.PlayAt(SoundId.PedestrianShout, transform.position);
+            }
+        }
+
         private void TickFlee()
         {
             SetAnimation(false, true);
@@ -129,9 +212,19 @@ namespace UnfitExpress.Pedestrians
 
         private void HandleHonk(Vector3 position)
         {
-            if (state == State.Patrol && HorizontalDistance(position) < honkRadius)
+            if (state != State.Patrol || HorizontalDistance(position) >= honkRadius)
+            {
+                return;
+            }
+
+            // Someone still on the kerb just stays there; running would take them into the road.
+            if (!crossesRoad)
             {
                 StartFlee();
+            }
+            else if (crossing)
+            {
+                Hurry();
             }
         }
 
@@ -141,11 +234,7 @@ namespace UnfitExpress.Pedestrians
             bool awayIsB = Vector3.Distance(pointB, threat) > Vector3.Distance(pointA, threat);
             target = awayIsB ? pointB : pointA;
             state = State.Flee;
-            if (Time.time >= nextShoutTime && AudioManager.Instance != null)
-            {
-                nextShoutTime = Time.time + 4f;
-                AudioManager.Instance.PlayAt(SoundId.PedestrianShout, transform.position);
-            }
+            Shout();
         }
 
         private IEnumerator HitRoutine()
@@ -167,6 +256,9 @@ namespace UnfitExpress.Pedestrians
 
             transform.position = pointA;
             target = pointB;
+            crossing = false;
+            hurrying = false;
+            pauseUntil = Time.time + pauseSeconds;
             model.SetActive(true);
             hitbox.enabled = true;
             state = State.Patrol;

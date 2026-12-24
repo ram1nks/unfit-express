@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,7 +7,7 @@ namespace UnfitExpress.Vehicles
     [RequireComponent(typeof(Rigidbody))]
     public sealed class VanController : MonoBehaviour
     {
-        [SerializeField] private float acceleration = 14f;
+        [SerializeField] private float acceleration = 3.5f;
         [SerializeField] private float brakeDeceleration = 18f;
         [SerializeField] private float coastDeceleration = 3f;
         [SerializeField] private float maxForwardSpeed = 20f;

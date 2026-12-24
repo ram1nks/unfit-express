@@ -129,7 +129,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17fc04d936cb3684b9d9e53d653aa54e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnfitExpress.Vehicles.VanController
-  acceleration: 14
+  acceleration: 3.5
   brakeDeceleration: 18
   coastDeceleration: 3
   maxForwardSpeed: 14

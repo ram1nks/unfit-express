@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin
 using System.Collections.Generic;
 using UnfitExpress.Cargo;
 using UnfitExpress.Gameplay;
@@ -317,9 +318,13 @@ namespace UnfitExpress.UI
             switch (action)
             {
                 case PlayerCarry.ActionKind.PickUp:
-                    bool inVan = target.State == CargoState.InVan;
-                    Vector3 point = inVan ? van.transform.position + Vector3.up * 1.5f : target.transform.position + Vector3.up * 0.5f;
-                    prompt.Show("E", inVan ? "Take out" : "Pick up", $"{target.DisplayName}, {target.WeightKg:0} kg", point);
+                    prompt.Show("E", "Pick up", $"{target.DisplayName}, {target.WeightKg:0} kg", target.transform.position + Vector3.up * 0.5f);
+                    break;
+                case PlayerCarry.ActionKind.OpenVan:
+                    prompt.Show("E", "Open van", "Choose a parcel", van.transform.position + Vector3.up * 1.5f);
+                    break;
+                case PlayerCarry.ActionKind.CloseVan:
+                    ShowVanList();
                     break;
                 case PlayerCarry.ActionKind.Load:
                     prompt.Show("E", "Load into van", carry.Held.DisplayName, van.transform.position + Vector3.up * 1.5f);
@@ -338,6 +343,24 @@ namespace UnfitExpress.UI
                     prompt.Hide();
                     break;
             }
+        }
+
+        /// <summary>The parcels in the van with the number that takes each one out.</summary>
+        private void ShowVanList()
+        {
+            var numbers = new List<string>();
+            var parcels = new List<string>();
+            foreach (CargoItem item in CargoItem.All)
+            {
+                if (item.State == CargoState.InVan)
+                {
+                    int number = PlayerCarry.NumberOf(item);
+                    numbers.Add(number.ToString());
+                    parcels.Add($"{number} {item.DisplayName.Replace(" parcel", string.Empty)}");
+                }
+            }
+
+            prompt.Show("E", $"Press {string.Join(" / ", numbers)} to take", string.Join("  ·  ", parcels), van.transform.position + Vector3.up * 1.5f);
         }
 
         private void UpdateKeys(bool driving)

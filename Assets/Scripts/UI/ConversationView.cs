@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin
 // Edited with Claude and Ramin: added typing indicator, mood badge and penalty notice
 using System.Collections.Generic;
 using UnfitExpress.Audio;
@@ -91,6 +92,7 @@ namespace UnfitExpress.UI
             roleText.text = who.Role;
             ((Text)input.placeholder).text = $"Say something to {who.ShortName}";
             input.text = string.Empty;
+            input.interactable = true;
             foreach (ChatBubble bubble in bubbles)
             {
                 Destroy(bubble.gameObject);
@@ -113,7 +115,7 @@ namespace UnfitExpress.UI
 
         private void Send()
         {
-            if (!director.IsWaiting && !string.IsNullOrWhiteSpace(input.text))
+            if (!director.IsWaiting && !director.IsHangingUp && !string.IsNullOrWhiteSpace(input.text))
             {
                 string text = input.text;
                 input.text = string.Empty;
@@ -169,7 +171,8 @@ namespace UnfitExpress.UI
             ShowDots();
             ShowNotice();
             ShowMood();
-            sendButton.interactable = !director.IsWaiting;
+            sendButton.interactable = !director.IsWaiting && !director.IsHangingUp;
+            input.interactable = !director.IsHangingUp;
             LayoutRebuilder.ForceRebuildLayoutImmediate(scroll.content);
             scroll.verticalNormalizedPosition = 0f;
         }

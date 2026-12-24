@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin
 using UnfitExpress.Cargo;
 using UnfitExpress.Gameplay;
 using UnfitExpress.Player;
@@ -38,6 +39,29 @@ namespace UnfitExpress.Vehicles
             {
                 carry.TryInteract();
             }
+            else if (carry.ChoosingCargo && !InVan)
+            {
+                int number = PressedNumber(keyboard);
+                if (number > 0)
+                {
+                    carry.TakeFromVan(number);
+                }
+            }
+        }
+
+        private static int PressedNumber(Keyboard keyboard)
+        {
+            if (keyboard.digit1Key.wasPressedThisFrame || keyboard.numpad1Key.wasPressedThisFrame)
+            {
+                return 1;
+            }
+
+            if (keyboard.digit2Key.wasPressedThisFrame || keyboard.numpad2Key.wasPressedThisFrame)
+            {
+                return 2;
+            }
+
+            return keyboard.digit3Key.wasPressedThisFrame || keyboard.numpad3Key.wasPressedThisFrame ? 3 : 0;
         }
 
         private void ToggleVan()

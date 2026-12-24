@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin
 #if UNITY_EDITOR
 using System;
 using System.Collections;
@@ -107,6 +108,7 @@ namespace UnfitExpress.Trailer
             type.GetField("pointA", Private).SetValue(walker, from);
             type.GetField("pointB", Private).SetValue(walker, to);
             type.GetField("target", Private).SetValue(walker, to);
+            type.GetField("crossesRoad", Private).SetValue(walker, false);
             target.transform.position = position;
         }
 
@@ -252,6 +254,7 @@ namespace UnfitExpress.Trailer
             beside.z = van.transform.position.z - 2f;
             yield return Walk(beside, 1.2f);
             yield return Tap(Key.E, 14);
+            yield return Tap(Key.Digit1, 14);
 
             CargoItem target = carry.Held;
             if (target == null)
