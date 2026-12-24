@@ -153,7 +153,7 @@ namespace UnfitExpress.UI.EditorTools
                 Caption, 16f, UiTheme.Ink);
             Box(sheet, "AssetsRule", 0f, 584f, 1060f, 5f, UiTheme.Ink);
             Label(sheet, "Assets", 26f, 593f, 880f, 66f,
-                "Unity Asset Store: Low Poly Houses (Palmov Island), Low Poly Environment (Sky Den Games), Characters 3 (Hodaart), Cartoon Cars (OlyPoly), Boxes (PolyOne Studio), Factory Machines (EK Studio), Low Poly Wind (Nicrom).\nFonts: Archivo (SIL OFL 1.1), Permanent Marker by Font Diner (Apache 2.0).",
+                "Unity Asset Store: Low Poly Houses (Palmov Island), Low Poly Environment (Sky Den Games), Characters 3 (Hodaart), Cartoon Cars (OlyPoly), Boxes (PolyOne Studio).\nFonts: Archivo (SIL OFL 1.1), Permanent Marker by Font Diner (Apache 2.0).",
                 Caption, 14f, UiTheme.Ink);
             Finish(root, screen, sheet, 1060f, 664f);
             return Save(root);

@@ -172,6 +172,8 @@ CC BY 3.0: <https://creativecommons.org/licenses/by/3.0/>. CC BY 4.0: <https://c
 ### Art assets
 All 3D packs are free packs from the Unity Asset Store, used under the [Standard Unity Asset Store EULA](https://unity.com/legal/as-terms).
 
+**Third-party assets (3D packs, fonts and sounds by other authors) stay under their own licences. This repository grants no rights to them: please do not reuse or redistribute them from here.**
+
 | Pack | Publisher | Licence | In the game |
 |---|---|---|---|
 | [Low Poly Houses Free Pack](https://assetstore.unity.com/packages/slug/243926) | Palmov Island | Unity Asset Store EULA | Yes |
@@ -179,8 +181,6 @@ All 3D packs are free packs from the Unity Asset Store, used under the [Standard
 | [Low Poly Character Collection 3](https://assetstore.unity.com/packages/slug/388758) | Hodaart | Unity Asset Store EULA | Yes |
 | [FREE Cartoon Car Pack - Simple Vehicles](https://assetstore.unity.com/packages/slug/282425) | OlyPoly | Unity Asset Store EULA | Yes |
 | [Free Pack - Boxes](https://assetstore.unity.com/packages/slug/422134) | PolyOne Studio | Unity Asset Store EULA | Yes |
-| [Low Poly Factory Machine Pack Demo](https://assetstore.unity.com/packages/slug/272637) | EK Studio | Unity Asset Store EULA | No, in the project only |
-| [Low Poly Wind](https://assetstore.unity.com/packages/slug/182586) | Nicrom | Unity Asset Store EULA | No, in the project only |
 
 | Font | Author | Licence |
 |---|---|---|
