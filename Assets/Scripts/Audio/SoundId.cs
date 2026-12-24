@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin
 namespace UnfitExpress.Audio
 {
     public enum SoundId
@@ -18,6 +19,7 @@ namespace UnfitExpress.Audio
         Footstep,
         PoliceSiren,
         PedestrianShout,
-        BoxDrop
+        BoxDrop,
+        PedestrianShoutFemale
     }
 }

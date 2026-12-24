@@ -70,6 +70,9 @@ namespace UnfitExpress.Gameplay
             }
         }
 
+        /// <summary>The siren sounds until the officer is standing beside the van.</summary>
+        public bool SirenOn => phase == Phase.Chasing || phase == Phase.Stopping || phase == Phase.Walking;
+
         private Vector3 VanPosition => Flat(van.transform.position);
         private Vector3 CarSide => car.position - car.right * 1.9f;
         private Vector3 VanSide => Flat(van.transform.position - van.transform.right * 2f);

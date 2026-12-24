@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin
 using UnfitExpress.Audio;
 using UnityEngine;
 
@@ -5,9 +6,8 @@ namespace UnfitExpress.Gameplay
 {
     public sealed class PoliceAlert : MonoBehaviour
     {
-        [SerializeField] private SuspicionMeter meter;
-
         private LoopingSound siren;
+        private PoliceChase chase;
 
         private void Start()
         {
@@ -16,24 +16,18 @@ namespace UnfitExpress.Gameplay
                 siren = AudioManager.Instance.CreateLoop(SoundId.PoliceSiren, Camera.main.transform);
             }
 
-            meter.Changed += Refresh;
-            Refresh();
+            chase = FindFirstObjectByType<PoliceChase>();
         }
 
-        private void OnDestroy()
+        private void Update()
         {
-            if (meter != null)
+            if (siren == null)
             {
-                meter.Changed -= Refresh;
+                return;
             }
-        }
 
-        private void Refresh()
-        {
-            if (siren != null)
-            {
-                siren.SetPlaying(meter.PoliceAlert);
-            }
+            GameSession session = GameSession.Instance;
+            siren.SetPlaying(chase != null && chase.SirenOn && session != null && !session.IsEnded && !session.IsPaused);
         }
     }
 }

@@ -43688,13 +43688,13 @@ MonoBehaviour:
   - id: 0
     clip: {fileID: 8300000, guid: d0f9c38f4be0ca4479772978ef265987, type: 3}
   - id: 1
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 13bed962dc6a1d2489b55310f838b5ba, type: 3}
   - id: 2
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: d5df7266808da164d8b52993b2074a75, type: 3}
   - id: 3
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: e6ad26f8edb3dff4f96bc6a7d07d989f, type: 3}
   - id: 4
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: d68a012477729944d8e9da5750d32814, type: 3}
   - id: 5
     clip: {fileID: 8300000, guid: 491f9296d2b20fe4a9b3777bc78364a7, type: 3}
   - id: 6
@@ -43702,23 +43702,25 @@ MonoBehaviour:
   - id: 7
     clip: {fileID: 8300000, guid: 88062b1acc756934598ca84233623762, type: 3}
   - id: 8
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 0b844ef635ce80947b71f9b5a694f240, type: 3}
   - id: 9
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: ad913030845f473409991d49e15eb6c4, type: 3}
   - id: 10
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 27ab0a0e2eccb454ca6f1b615d41b1a4, type: 3}
   - id: 11
     clip: {fileID: 8300000, guid: 3a1a1da5e4128034ead6109cc8508a42, type: 3}
   - id: 12
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 88820e7dacc8e0a4bb506e1cfcb9dab0, type: 3}
   - id: 13
     clip: {fileID: 8300000, guid: 6964cbde698144d4fb68357e813bf467, type: 3}
   - id: 14
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 2fe362b4a6cc261488981a51b39d6fcb, type: 3}
   - id: 15
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: c99f640449db5e1468fd4997dd7e0ced, type: 3}
   - id: 16
     clip: {fileID: 8300000, guid: 88b7478b9e8b9dc4a91169886c20cc36, type: 3}
+  - id: 17
+    clip: {fileID: 8300000, guid: 671cdf9417b156a4bba54f1e6676be6e, type: 3}
   playMusicOnStart: 1
 --- !u!4 &441015804
 Transform:
@@ -64125,6 +64127,7 @@ MonoBehaviour:
   pauseSeconds: 1
   respawnSeconds: 2
   hitMinVanSpeed: 1.5
+  female: 0
   crossesRoad: 0
   waitForVanSeconds: 1.5
   waitForVanMinDistance: 12
@@ -77401,6 +77404,7 @@ MonoBehaviour:
   pauseSeconds: 3
   respawnSeconds: 2
   hitMinVanSpeed: 1.5
+  female: 0
   crossesRoad: 1
   waitForVanSeconds: 1.5
   waitForVanMinDistance: 12
@@ -84377,6 +84381,7 @@ MonoBehaviour:
   pauseSeconds: 1
   respawnSeconds: 2
   hitMinVanSpeed: 1.5
+  female: 0
   crossesRoad: 0
   waitForVanSeconds: 1.5
   waitForVanMinDistance: 12
@@ -86691,6 +86696,7 @@ MonoBehaviour:
   pauseSeconds: 3
   respawnSeconds: 2
   hitMinVanSpeed: 1.5
+  female: 0
   crossesRoad: 1
   waitForVanSeconds: 1.5
   waitForVanMinDistance: 12
@@ -97335,6 +97341,7 @@ MonoBehaviour:
   pauseSeconds: 1
   respawnSeconds: 2
   hitMinVanSpeed: 1.5
+  female: 1
   crossesRoad: 0
   waitForVanSeconds: 1.5
   waitForVanMinDistance: 12
@@ -114182,6 +114189,7 @@ MonoBehaviour:
   pauseSeconds: 1
   respawnSeconds: 2
   hitMinVanSpeed: 1.5
+  female: 1
   crossesRoad: 0
   waitForVanSeconds: 1.5
   waitForVanMinDistance: 12
@@ -118035,6 +118043,7 @@ MonoBehaviour:
   pauseSeconds: 3
   respawnSeconds: 2
   hitMinVanSpeed: 1.5
+  female: 1
   crossesRoad: 1
   waitForVanSeconds: 1.5
   waitForVanMinDistance: 12
@@ -153203,6 +153212,7 @@ MonoBehaviour:
   pauseSeconds: 1
   respawnSeconds: 2
   hitMinVanSpeed: 1.5
+  female: 1
   crossesRoad: 0
   waitForVanSeconds: 1.5
   waitForVanMinDistance: 12
@@ -173082,6 +173092,7 @@ MonoBehaviour:
   pauseSeconds: 1
   respawnSeconds: 2
   hitMinVanSpeed: 1.5
+  female: 0
   crossesRoad: 0
   waitForVanSeconds: 1.5
   waitForVanMinDistance: 12

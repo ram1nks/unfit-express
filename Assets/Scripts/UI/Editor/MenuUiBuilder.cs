@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin
 using System.Collections.Generic;
 
 using UnfitExpress.Audio;
@@ -127,11 +128,10 @@ namespace UnfitExpress.UI.EditorTools
 
             Box(sheet, "Middle", 435f, 103f, 5f, 414f, UiTheme.Ink);
 
-            // The horn's author and licence are still open in README.md.
             (string sound, string author)[] sounds =
             {
                 ("Box pickup, box drop", "Yakup Ramin Abdullayev"), ("Van engine", "lumamorph, Freesound"), ("Footsteps", "audioninja001, Freesound"),
-                ("City ambience", "be_a_hero_not_a_patriot, Freesound"), ("Interface click", "packsmithy, Freesound"), ("Vehicle horn", "[AUTHOR AND LICENCE], Freesound")
+                ("City ambience", "be_a_hero_not_a_patriot, Freesound"), ("Interface click", "packsmithy, Freesound"), ("Vehicle horn", "14FValtrovaT, CC BY-NC 3.0, Freesound")
             };
             Label(sheet, "Sounds", 466f, 121f, 300f, 30f, "Sounds", Heavy, 29f, UiTheme.Ink);
             for (int i = 0; i < sounds.Length; i++)
@@ -142,6 +142,10 @@ namespace UnfitExpress.UI.EditorTools
                 Box(sheet, $"SoundRule {i + 1}", 466f, y + 42f, 568f, 2f, UiTheme.Hairline);
             }
 
+            // CC BY sounds have to be credited in the game itself; the full list is in README.md.
+            Label(sheet, "Attributed sounds", 466f, 421f, 568f, 90f,
+                "Also from Freesound, edited: caseymoura, warehouse (CC BY 3.0); YleArkisto, van door; klankbeeld and thanvannispen, shouts (CC BY 4.0)",
+                Caption, 16f, UiTheme.Ink);
             Box(sheet, "FootRule", 0f, 517f, 1060f, 5f, UiTheme.Ink);
             Finish(root, screen, sheet, 1060f, 584f);
             return Save(root);

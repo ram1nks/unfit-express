@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin
 using System.Collections.Generic;
 
 namespace UnfitExpress.Audio
@@ -34,7 +35,7 @@ namespace UnfitExpress.Audio
             { SoundId.UIClick, new SoundProfile(MixerChannel.SFX, false) },
             { SoundId.VanEngineLoop, new SoundProfile(MixerChannel.SFX, true, loop: true, baseVolume: 0.7f) },
             { SoundId.VehicleHorn, new SoundProfile(MixerChannel.SFX, true) },
-            { SoundId.TireScreech, new SoundProfile(MixerChannel.SFX, true, loop: true, baseVolume: 0f) },
+            { SoundId.TireScreech, new SoundProfile(MixerChannel.SFX, true, loop: true, baseVolume: 0.7f) },
             { SoundId.VehicleCrash, new SoundProfile(MixerChannel.SFX, true, pitchJitter: 0.08f) },
             { SoundId.VanDoor, new SoundProfile(MixerChannel.SFX, true) },
             { SoundId.BoxPickup, new SoundProfile(MixerChannel.SFX, true, pitchJitter: 0.1f, volumeJitter: 0.1f) },
@@ -42,7 +43,8 @@ namespace UnfitExpress.Audio
             { SoundId.CardboardScrape, new SoundProfile(MixerChannel.SFX, true) },
             { SoundId.Footstep, new SoundProfile(MixerChannel.SFX, true, baseVolume: 0.6f, pitchJitter: 0.12f, volumeJitter: 0.15f) },
             { SoundId.PoliceSiren, new SoundProfile(MixerChannel.SFX, true, loop: true) },
-            { SoundId.PedestrianShout, new SoundProfile(MixerChannel.SFX, true, pitchJitter: 0.1f) }
+            { SoundId.PedestrianShout, new SoundProfile(MixerChannel.SFX, true, pitchJitter: 0.1f) },
+            { SoundId.PedestrianShoutFemale, new SoundProfile(MixerChannel.SFX, true, pitchJitter: 0.1f) }
         };
 
         public static SoundProfile Get(SoundId id)

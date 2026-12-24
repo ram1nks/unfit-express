@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin
 using System;
 using UnfitExpress.Audio;
 using UnfitExpress.Gameplay;
@@ -11,8 +12,11 @@ namespace UnfitExpress.Vehicles
     {
         [SerializeField] private float idlePitch = 0.8f;
         [SerializeField] private float maxPitch = 2f;
-        [SerializeField] private float screechSlipThreshold = 3f;
+        [Tooltip("Sideways slide in m/s that makes the tyres squeal. Full lock at top speed slides about 2.6.")]
+        [SerializeField] private float screechLateralSpeed = 1.8f;
         [SerializeField] private float screechSpeedThreshold = 4f;
+        [Tooltip("Braking above this speed, in m/s, makes the tyres squeal.")]
+        [SerializeField] private float screechBrakeSpeed = 7f;
         [SerializeField] private float crashImpulseThreshold = 4f;
         [SerializeField] private float crashCooldown = 0.4f;
 
@@ -92,8 +96,11 @@ namespace UnfitExpress.Vehicles
                 return;
             }
 
-            bool sliding = van.IsDriven && van.IsGrounded && Mathf.Abs(van.ForwardSpeed) > screechSpeedThreshold
-                && (Mathf.Abs(van.LateralSpeed) > screechSlipThreshold || (van.Handbrake && Mathf.Abs(van.Steer) > 0.1f));
+            float speed = Mathf.Abs(van.ForwardSpeed);
+            bool braking = speed > screechBrakeSpeed && Mathf.Abs(van.Throttle) > 0.1f
+                && Mathf.Sign(van.Throttle) != Mathf.Sign(van.ForwardSpeed);
+            bool sliding = van.IsDriven && van.IsGrounded && speed > screechSpeedThreshold
+                && (Mathf.Abs(van.LateralSpeed) > screechLateralSpeed || van.Handbrake || braking);
             screech.SetVolumeScale(sliding ? 1f : 0f);
             screech.SetPlaying(sliding);
         }

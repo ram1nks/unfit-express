@@ -46,7 +46,7 @@ Pick up parcels → Load them into the van → Drive to glowing green drop-off z
   2. **Box / Cargo Handling & Impact:** Confirms when packages are picked up, loaded, dropped, or taking damage without needing to look back.
   3. **Vehicle Horn & Engine Loop:** Grounds the driving feel and directly connects player input to pedestrian panic reactions.
 * **How does sound help the player play? (Listening-only cues)**
-  * **Off-Screen Alert:** Hearing the siren start lets the player know immediately when suspicion crosses the threshold (≥ 40).
+  * **Off-Screen Alert:** Hearing the siren tells the player that a police car is coming for the van (suspicion above 60).
   * **Cargo Feedback:** Crisp pickup/drop foley and scrape sounds confirm parcel handling and rough driving.
   * **Delivery & Penalty Confirmation:** Distinct UI chimes confirm menu interactions, drop-offs, or traffic violations without forcing the player to read HUD text mid-drive.
 
@@ -54,22 +54,22 @@ Pick up parcels → Load them into the van → Drive to glowing green drop-off z
 | # | Sound | Category | Trigger | Where / When | Source | Why | Status |
 |---|---|---|---|---|---|---|---|
 | 1 | Van engine loop (`VanEngineLoop.wav`) | SFX | Speed | While driving the delivery van (3D Mono, Loop, pitch by speed) | Freesound (`lumamorph`) | Conveys vehicle speed and acceleration | **Implemented** |
-| 2 | Vehicle horn (`VehicleHorn.wav`) | SFX | Key press (`H` / LMB) | Player presses horn inside van (3D Mono) | Freesound | Alerts pedestrians and triggers flee behavior | **Implemented** |
+| 2 | Vehicle horn (`VehicleHorn.wav`) | SFX | Key press (`H` / LMB) | Player presses horn inside van (3D Mono) | Freesound (`14FValtrovaT`, CC BY-NC 3.0) | Alerts pedestrians and triggers flee behavior | **Implemented** |
 | 3 | Box pickup (`BoxPickup.wav`) | Foley | Key press (`E`) | Picking up a parcel (3D Mono, pitch/vol variation) | Own recording (Yakup Ramin Abdullayev) | Gives weight and tactile feedback to lifting parcels | **Implemented** |
 | 4 | Box drop / load (`BoxDrop.wav`) | Foley | Key press (`E`) | Dropping, loading into van, or delivering cargo (3D Mono, pitch/vol variation) | Own recording (Yakup Ramin Abdullayev) | Confirms parcel placement and impact weight | **Implemented** |
 | 5 | Footsteps (`Footstep_Single.wav`) | Foley | Movement | Courier walking/sprinting on foot (3D Mono, random pitch/vol) | Freesound (`audioninja001`) | Grounds character movement on asphalt/concrete | **Implemented** |
 | 6 | City street ambience (`CityAmbience.wav`) | Ambience | Always on (2D Loop) | Outdoor city streets (2D Stereo, Streaming) | Freesound (`be_a_hero_not_a_patriot`) | Establishes lively urban background atmosphere | **Implemented** |
 | 7 | Manifest / UI click (`UIClick.wav`) | UI | UI click | Opening/closing manifest (`Tab`/`M`) or menus (2D Stereo) | Freesound (`packsmithy`) | Crisp interface interaction feedback | **Implemented** |
-| 8 | Tire screech / brake | SFX | Speed / Key press (`Space`) | Sharp turns or handbrake (3D Mono) | Planned | Signals loss of traction and high cargo-slide risk | Planned |
-| 9 | Vehicle crash / bump | SFX | Collision | Van collides with walls, props, or cars (3D Mono) | Planned | Audio feedback for driving collisions | Planned |
-| 10 | Van door open / close | Foley | Key press (`F`) | Entering or exiting the delivery van (3D Mono) | Own recording (Yakup Ramin Abdullayev) | Tactile mechanical feedback for boarding | Planned |
-| 11 | Cardboard box scrape | Foley | Collision / Speed | Parcels sliding/taking damage inside the van (3D Mono) | Own recording (Yakup Ramin Abdullayev) | Warns player of shifting cargo behind them | Planned |
-| 12 | Police siren | SFX | Game state (Suspicion ≥ 40) | Suspicion threshold reached (3D/2D Loop) | Planned | Warns player of active police alert | Planned |
-| 13 | Pedestrian shout / gasp | Voice / SFX | Distance (3D) | Van approaches fast or honks nearby (3D Mono) | Planned | Confirms pedestrian AI entered flee state | Planned |
-| 14 | Warehouse hum ambience | Ambience | Enter area | Inside loading depot area (2D Stereo) | Planned | Distinguishes depot zone from open streets | Planned |
-| 15 | Upbeat arcade background music | Music | Game state (Gameplay) | Active delivery run (2D Stereo Loop) | Planned | Maintains energetic, comedic pacing | Planned |
-| 16 | Delivery success chime | UI | Enter area | Parcel delivered in doorstep drop-zone (2D Stereo) | Planned | Positive reward feedback for completed delivery | Planned |
-| 17 | Traffic fine / damage alert | UI | Game state | Running red light or parcel taking damage (2D Stereo) | Planned | Immediate negative feedback for penalty events | Planned |
+| 8 | Tire screech (`sfx_tire_screech_01.wav`) | SFX | Skidding | Sharp turns or handbrake (3D Mono, Loop) | Freesound (`SGAK`) | Signals loss of traction and high cargo-slide risk | **Implemented** |
+| 9 | Vehicle crash (`sfx_van_crash_01.wav`) | SFX | Collision | Van hits walls, props or cars (3D Mono) | Freesound (`squareal`) | Audio feedback for driving collisions | **Implemented** |
+| 10 | Van door (`sfx_van_door_01.wav`) | Foley | Key press (`F`) | Entering or exiting the delivery van (3D Mono) | Freesound (`YleArkisto`, CC BY 4.0) | Tactile mechanical feedback for boarding | **Implemented** |
+| 11 | Cargo damage knock (`sfx_cargo_scrape_01.wav`) | Foley | Collision / Speed | Parcels taking damage inside the van (3D Mono) | Freesound (`gusgus26`) | Warns player that the cargo behind them was hurt | **Implemented** |
+| 12 | Police siren (`sfx_police_siren_01.wav`) | SFX | Game state (police chase) | While the police chase the van, until the officer reaches it (Loop) | Freesound (`craigsmith`) | Warns player of active police alert | **Implemented** |
+| 13 | Pedestrian shout, man and woman (`voice_pedestrian_shout_01.wav`, `voice_pedestrianfemale_shout_01.wav`) | Voice / SFX | Distance (3D) | Pedestrian flees, hurries or is hit (3D Mono) | Freesound (`klankbeeld`, `thanvannispen`, CC BY 4.0) | Confirms the pedestrian noticed the van | **Implemented** |
+| 14 | Warehouse ambience (`amb_warehouse_loop_01.wav`) | Ambience | Enter area | Inside loading depot area (2D Stereo, Loop) | Freesound (`caseymoura`, CC BY 3.0) | Distinguishes depot zone from open streets | **Implemented** |
+| 15 | Background music (`music_city_loop_01.wav`) | Music | Game start | Menu and delivery runs (2D Stereo, Loop) | Freesound (`Seth_Makes_Sounds`) | Maintains energetic, comedic pacing | **Implemented** |
+| 16 | Delivery success chime (`ui_delivery_chime_01.wav`) | UI | Delivery | Parcel delivered at a doorstep (2D Stereo) | Freesound (`Qvantor`) | Positive reward feedback for completed delivery | **Implemented** |
+| 17 | Fine / wrong address alert (`ui_fine_alert_01.wav`) | UI | Game state | Any fine, or delivering to the wrong address (2D Stereo) | Freesound (`Breviceps`) | Immediate negative feedback for penalty events | **Implemented** |
 
 ## 8. Credits & Licences
 * **UI, HUD & AI Residents:** Designed and developed by Ahmet Aydin. The HUD, manifest and end screen build on first versions by Yakup Ramin Abdullayev.
@@ -82,5 +82,22 @@ Pick up parcels → Load them into the van → Drive to glowing green drop-off z
   * `Footstep.wav` / `Footstep_Single.wav` — *footsteps-concrete-asphalt.wav* by `audioninja001` (Freesound)
   * `CityAmbience.wav` — *city-ambience-pedestrian-subway-outside-night-distant-traffic-trains-and-railway-station-announcements-stereo-preview.wav* by `be_a_hero_not_a_patriot` (Freesound)
   * `UIClick.wav` — *soft-click-synth-soft-satisfying-idle-game-sounds.wav* by `packsmithy` (Freesound)
-  * `VehicleHorn.wav` — Freesound (link/licence to be added)
+  * `VehicleHorn.wav`: [Short-horn.wav](https://freesound.org/people/14FValtrovaT/sounds/419698/) by `14FValtrovaT`, **CC BY-NC 3.0** (<https://creativecommons.org/licenses/by-nc/3.0/>, non-commercial use only)
+* **Freesound sounds added for the final build** (trimmed, level-matched and, where noted, looped from the site's MP3 previews):
+
+| File | Original sound | Author | Licence |
+|---|---|---|---|
+| `music_city_loop_01.wav` | [Easy Going Music Loop](https://freesound.org/people/Seth_Makes_Sounds/sounds/691837/) | `Seth_Makes_Sounds` | CC0 |
+| `amb_warehouse_loop_01.wav` | [ambience warehouse.wav](https://freesound.org/people/caseymoura/sounds/445490/) (looped) | `caseymoura` | **CC BY 3.0** |
+| `ui_delivery_chime_01.wav` | [Purchase Ka-Ching](https://freesound.org/people/Qvantor/sounds/878619/) | `Qvantor` | CC0 |
+| `ui_fine_alert_01.wav` | [Buzzer sounds (Wrong answer / Error)](https://freesound.org/people/Breviceps/sounds/493163/) | `Breviceps` | CC0 |
+| `sfx_tire_screech_01.wav` | [car screech.wav](https://freesound.org/people/SGAK/sounds/467794/) (looped) | `SGAK` | CC0 |
+| `sfx_van_crash_01.wav` | [Car Crash](https://freesound.org/people/squareal/sounds/237375/) | `squareal` | CC0 |
+| `sfx_van_door_01.wav` | [Sliding door of a van](https://freesound.org/people/YleArkisto/sounds/332853/) | `YleArkisto` | **CC BY 4.0** |
+| `sfx_cargo_scrape_01.wav` | [Cardboard hit 01.wav](https://freesound.org/people/gusgus26/sounds/121187/) | `gusgus26` | CC0 |
+| `sfx_police_siren_01.wav` | [R18-45-European Siren.wav](https://freesound.org/people/craigsmith/sounds/479900/) (looped) | `craigsmith` | CC0 |
+| `voice_pedestrian_shout_01.wav` | [man screaming HEY breaking voice.wav](https://freesound.org/people/klankbeeld/sounds/368824/) | `klankbeeld` | **CC BY 4.0** |
+| `voice_pedestrianfemale_shout_01.wav` | [women_scream_AAA.aiff](https://freesound.org/people/thanvannispen/sounds/9429/) | `thanvannispen` | **CC BY 4.0** |
+
+CC BY 3.0: <https://creativecommons.org/licenses/by/3.0/>. CC BY 4.0: <https://creativecommons.org/licenses/by/4.0/>.
 ```[cite: 26]

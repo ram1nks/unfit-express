@@ -2,6 +2,7 @@
 // Edited with Claude and Ramin: added customer penalties to the score
 using System;
 using System.Collections.Generic;
+using UnfitExpress.Audio;
 using UnfitExpress.Cargo;
 using UnfitExpress.Vehicles;
 using UnityEngine;
@@ -24,6 +25,10 @@ namespace UnfitExpress.Gameplay
         private readonly List<Infraction> infractions = new List<Infraction>();
         private readonly List<CustomerPenalty> customerPenalties = new List<CustomerPenalty>();
         private int totalDeliveries;
+        private float nextFineSoundTime;
+
+        /// <summary>Fines that land together make one sound.</summary>
+        private const float FineSoundCooldown = 0.6f;
 
         public static GameSession Instance { get; private set; }
 
@@ -148,6 +153,11 @@ namespace UnfitExpress.Gameplay
             Fines += infraction.Fine;
             infractions.Add(infraction);
             suspicion.Add(infraction.Suspicion);
+            if (infraction.Fine > 0)
+            {
+                PlayFineSound();
+            }
+
             InfractionReported?.Invoke(infraction);
             Changed?.Invoke();
         }
@@ -162,7 +172,20 @@ namespace UnfitExpress.Gameplay
 
             CustomerPenaltyTotal += amount;
             customerPenalties.Add(new CustomerPenalty(label, amount));
+            PlayFineSound();
             Changed?.Invoke();
+        }
+
+        private void PlayFineSound()
+        {
+            // Unscaled: the world is stopped during a conversation.
+            if (Time.unscaledTime < nextFineSoundTime || AudioManager.Instance == null)
+            {
+                return;
+            }
+
+            nextFineSoundTime = Time.unscaledTime + FineSoundCooldown;
+            AudioManager.Instance.Play2D(SoundId.FineOrDamageAlert);
         }
 
         public void RegisterDelivery(CargoItem item)

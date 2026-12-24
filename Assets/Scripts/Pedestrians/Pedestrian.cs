@@ -31,6 +31,9 @@ namespace UnfitExpress.Pedestrians
         [SerializeField] private float respawnSeconds = 2f;
         [SerializeField] private float hitMinVanSpeed = 1.5f;
 
+        [Tooltip("Shouts with the woman's voice.")]
+        [SerializeField] private bool female;
+
         [Header("Road crossing")]
         [SerializeField] private bool crossesRoad;
         [SerializeField] private float waitForVanSeconds = 1.5f;
@@ -190,12 +193,14 @@ namespace UnfitExpress.Pedestrians
             Shout();
         }
 
+        private SoundId ShoutSound => female ? SoundId.PedestrianShoutFemale : SoundId.PedestrianShout;
+
         private void Shout()
         {
             if (Time.time >= nextShoutTime && AudioManager.Instance != null)
             {
                 nextShoutTime = Time.time + 4f;
-                AudioManager.Instance.PlayAt(SoundId.PedestrianShout, transform.position);
+                AudioManager.Instance.PlayAt(ShoutSound, transform.position);
             }
         }
 
@@ -244,7 +249,7 @@ namespace UnfitExpress.Pedestrians
             model.SetActive(false);
             if (AudioManager.Instance != null)
             {
-                AudioManager.Instance.PlayAt(SoundId.PedestrianShout, transform.position);
+                AudioManager.Instance.PlayAt(ShoutSound, transform.position);
             }
 
             if (GameSession.Instance != null)
