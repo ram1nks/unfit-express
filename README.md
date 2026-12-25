@@ -31,6 +31,9 @@ In **Unfit Express**, you play as an overworked courier racing against the clock
 ## 3. Core Loop
 Load parcels at the depot → Drive to the customer (watching lights, speed, bumps and pedestrians) → Take the right parcel out of the van → Set it down by the customer and, if you like, chat → Read the receipt → Next day.
 
+## Gameplay Video
+[Watch the gameplay video (Level 1, 3:20)](https://drive.google.com/file/d/1bcrelWiZHubglNA7T59ihvI3mNLYSPrn/view?usp=sharing)
+
 ## 4. How to Run
 From a clean Windows 10 or 11 PC (64-bit). Unity is not needed to play.
 
