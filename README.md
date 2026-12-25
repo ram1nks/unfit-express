@@ -37,7 +37,7 @@ Load parcels at the depot → Drive to the customer (watching lights, speed, bum
 ## 4. How to Run
 From a clean Windows 10 or 11 PC (64-bit). Unity is not needed to play.
 
-1. Download [the Windows build (v1.0)](https://github.com/ram1nks/unfit-express/releases/download/v1.0/UnfitExpress.zip).
+1. Download the build (v1.1):[ https://github.com/ram1nks/unfit-express/releases/tag/v1.1](https://github.com/ram1nks/unfit-express/releases/download/v1.1/ApexDeliveries_Final_Build.zip)
 2. Right-click the zip and choose **Extract All**. Do not run the game from inside the zip.
 3. To have the customers talk with AI, set up Ollama first (once per PC, needs internet):
    1. Install Ollama from <https://ollama.com/download> (about 2 GB).
