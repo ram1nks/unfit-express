@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: soft edged image
 using UnityEngine;
 using UnityEngine.UI;
 

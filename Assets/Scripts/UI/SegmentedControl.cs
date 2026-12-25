@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: choice buttons in settings
 using System;
 using UnityEngine;
 

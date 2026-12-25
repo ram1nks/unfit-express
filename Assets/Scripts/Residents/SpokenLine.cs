@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: one line of a conversation
 namespace UnfitExpress.Residents
 {
     public sealed class SpokenLine

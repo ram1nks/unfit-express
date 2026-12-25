@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: cleans the model's text
 // Edited with Claude and Ramin: added code fence stripping and the reply length limit
 using System.Text.RegularExpressions;
 

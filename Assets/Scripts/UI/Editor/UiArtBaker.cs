@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: generates UI art and the city map
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor;

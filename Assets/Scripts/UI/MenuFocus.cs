@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: keyboard and gamepad focus in menus
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;

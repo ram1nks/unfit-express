@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: editor tool that places residents
 using System.IO;
 using UnfitExpress.Player;
 using UnfitExpress.Vehicles;

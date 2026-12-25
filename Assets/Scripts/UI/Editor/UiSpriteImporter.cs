@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: import rules for UI sprites
 using UnityEditor;
 using UnityEngine;
 

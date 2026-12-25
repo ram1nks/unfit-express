@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: main menu
 // Edited with Claude by Ramin: money reset when a new game starts
 using UnfitExpress.Gameplay;
 using UnityEngine;

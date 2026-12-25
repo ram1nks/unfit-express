@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: minimap and manifest map
 using System;
 using System.Collections.Generic;
 using UnfitExpress.Cargo;

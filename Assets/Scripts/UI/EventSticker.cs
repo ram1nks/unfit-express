@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: event sticker under the timer
 using UnityEngine;
 using UnityEngine.UI;
 

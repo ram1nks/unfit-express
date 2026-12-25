@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: chat input field
 using UnityEngine.UI;
 
 namespace UnfitExpress.UI

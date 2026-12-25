@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: message format sent to Ollama
 using System;
 
 namespace UnfitExpress.Residents

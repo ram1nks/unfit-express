@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: resident character data
 using UnityEngine;
 
 namespace UnfitExpress.Residents

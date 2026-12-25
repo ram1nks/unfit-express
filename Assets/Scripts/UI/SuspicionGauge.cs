@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: suspicion gauge
 using UnfitExpress.Gameplay;
 using UnityEngine;
 using UnityEngine.UI;

@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: builds the main menu screens
 // Edited with Claude by Ramin: How to deliver and Credits text
 using System.Collections.Generic;
 

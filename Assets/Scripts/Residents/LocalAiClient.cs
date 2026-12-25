@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: client for the local model
 // Edited with Claude and Ramin: added structured JSON output, validation, short timeout and latency logging
 using System;
 using System.Collections.Generic;

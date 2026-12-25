@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: model and server settings
 // Edited with Claude and Ramin: reply timeout is now 10-15 seconds
 using UnityEngine;
 

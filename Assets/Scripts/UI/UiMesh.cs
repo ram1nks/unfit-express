@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: mesh helper for soft edges
 using UnityEngine;
 using UnityEngine.UI;
 

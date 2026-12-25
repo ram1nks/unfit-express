@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: receipt line
 using UnityEngine;
 using UnityEngine.UI;
 

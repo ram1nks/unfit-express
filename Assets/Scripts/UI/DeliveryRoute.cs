@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: next stop and route
 using System.Collections.Generic;
 using UnfitExpress.Cargo;
 using UnfitExpress.Vehicles;

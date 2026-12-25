@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: builds the HUD, manifest, pause and end screens
 using System.Collections.Generic;
 using UnfitExpress.Cargo;
 using UnfitExpress.Minimap;

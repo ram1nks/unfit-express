@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: menu button with hover and focus
 using UnfitExpress.Audio;
 using UnityEngine;
 using UnityEngine.EventSystems;

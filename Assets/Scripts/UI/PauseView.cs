@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: pause screen
 using UnfitExpress.Audio;
 using UnfitExpress.Gameplay;
 using UnityEngine;

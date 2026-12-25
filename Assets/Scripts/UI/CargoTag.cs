@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: parcel condition tag
 using UnfitExpress.Cargo;
 using UnityEngine;
 using UnityEngine.UI;

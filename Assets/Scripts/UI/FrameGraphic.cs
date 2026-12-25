@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: hollow rectangle graphic
 using UnityEngine;
 using UnityEngine.UI;
 

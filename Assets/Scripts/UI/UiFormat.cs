@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: text formatting for the UI
 using UnfitExpress.Cargo;
 using UnityEngine;
 

@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: resident with memory of the conversation
 using System.Collections.Generic;
 using UnfitExpress.Cargo;
 using UnfitExpress.World;

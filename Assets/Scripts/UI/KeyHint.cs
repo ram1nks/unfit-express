@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: key hint
 using UnityEngine;
 using UnityEngine.UI;
 

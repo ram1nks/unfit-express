@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: prompt beside a point in the world
 using UnityEngine;
 using UnityEngine.UI;
 

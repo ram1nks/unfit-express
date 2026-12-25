@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: UI colours
 using UnityEngine;
 
 namespace UnfitExpress.UI

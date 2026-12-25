@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: UI building blocks
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;

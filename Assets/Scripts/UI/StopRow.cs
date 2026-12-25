@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: address line on the next-stop label
 using UnityEngine;
 using UnityEngine.UI;
 

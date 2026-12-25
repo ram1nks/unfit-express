@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: player settings saved with PlayerPrefs
 using UnityEngine;
 
 namespace UnfitExpress.Gameplay

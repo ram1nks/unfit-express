@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: groups repeated fines
 using System.Collections.Generic;
 using UnfitExpress.Gameplay;
 

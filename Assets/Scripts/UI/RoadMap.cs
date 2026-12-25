@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: flat city map and road grid
 using System.Collections.Generic;
 using UnityEngine;
 

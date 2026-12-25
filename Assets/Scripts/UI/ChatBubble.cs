@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: chat bubble
 using UnityEngine;
 using UnityEngine.UI;
 

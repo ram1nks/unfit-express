@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: conversation screen
 // Edited with Claude by Ramin: chat screen fixes for the new chat rules
 // Edited with Claude and Ramin: added typing indicator, mood badge and penalty notice
 using System.Collections.Generic;

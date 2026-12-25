@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: settings screen
 using System;
 using UnfitExpress.Audio;
 using UnfitExpress.Gameplay;

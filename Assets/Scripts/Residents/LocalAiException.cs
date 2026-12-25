@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ahmet: reasons the AI can fail
 using System;
 
 namespace UnfitExpress.Residents
