@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Written with Claude; edited by Ramin: records the trailer shots
 using System.IO;
 using System.Text;
 using UnfitExpress.Trailer;

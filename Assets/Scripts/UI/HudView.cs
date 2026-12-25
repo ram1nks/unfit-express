@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Written with Claude; edited by Ramin: first HUD (later rebuilt by Ahmet)
 using System.Collections.Generic;
 using UnfitExpress.Cargo;
 using UnfitExpress.Gameplay;

@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin: walking, sprinting, camera look and footsteps
 using UnfitExpress.Audio;
 using UnityEngine;
 using UnityEngine.InputSystem;

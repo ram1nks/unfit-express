@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Written with Claude; edited by Ramin: channel, loop and volume settings per sound
 using System.Collections.Generic;
 
 namespace UnfitExpress.Audio

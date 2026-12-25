@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin: third person camera
 using UnfitExpress.Gameplay;
 using UnityEngine;
 using UnityEngine.InputSystem;

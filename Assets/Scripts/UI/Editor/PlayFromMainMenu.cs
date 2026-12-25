@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Written with Claude; edited by Ramin: Play starts from the main menu in the editor
 using UnityEditor;
 using UnityEditor.SceneManagement;
 

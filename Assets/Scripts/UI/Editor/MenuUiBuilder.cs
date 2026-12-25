@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Edited with Claude by Ramin: How to deliver and Credits text
 using System.Collections.Generic;
 
 using UnfitExpress.Audio;
@@ -144,12 +144,15 @@ namespace UnfitExpress.UI.EditorTools
             }
 
             // CC BY sounds have to be credited in the game itself; the full list is in README.md.
-            Label(sheet, "Attributed sounds", 466f, 421f, 568f, 90f,
+            Label(sheet, "Attributed sounds", 466f, 421f, 568f, 44f,
                 "Also from Freesound, edited: caseymoura, warehouse (CC BY 3.0); YleArkisto, van door; klankbeeld and thanvannispen, shouts (CC BY 4.0)",
+                Caption, 16f, UiTheme.Ink);
+            Label(sheet, "AI tools", 466f, 468f, 568f, 46f,
+                "AI: Claude (Anthropic), code and development help.\nIn-game customers: qwen3.5:4b (Apache 2.0), run with Ollama.",
                 Caption, 16f, UiTheme.Ink);
             Box(sheet, "FootRule", 0f, 517f, 1060f, 5f, UiTheme.Ink);
             Label(sheet, "Courses", 26f, 527f, 840f, 50f,
-                "Game Design Studio: team project by Yakup Ramin Abdullayev and Ahmet Aydin.\nGame Audio Design: solo audio work by Yakup Ramin Abdullayev.",
+                "Game Design Studio: team Apex Deliveries, Yakup Ramin Abdullayev and Ahmet Aydin.\nGame Audio Design: solo audio work by Yakup Ramin Abdullayev.",
                 Caption, 16f, UiTheme.Ink);
             Box(sheet, "AssetsRule", 0f, 584f, 1060f, 5f, UiTheme.Ink);
             Label(sheet, "Assets", 26f, 593f, 880f, 66f,

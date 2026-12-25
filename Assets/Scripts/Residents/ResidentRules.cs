@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Written with Claude; edited by Ramin: penalty, profanity, language and offline line rules
 // Edited with Claude and Ramin: added penalty rules, local profanity filter and offline preset lines
 using System.Text.RegularExpressions;
 using UnityEngine;

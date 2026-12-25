@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Written with Claude; edited by Ramin: speed bump trigger
 using UnfitExpress.Cargo;
 using UnityEngine;
 

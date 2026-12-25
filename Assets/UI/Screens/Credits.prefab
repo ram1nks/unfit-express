@@ -1725,10 +1725,10 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: 'Game Design Studio: team project by Yakup Ramin Abdullayev and Ahmet Aydin.
+  m_Text: 'Game Design Studio: team Apex Deliveries, Yakup Ramin Abdullayev and Ahmet
+    Aydin.
 
-    Game
-    Audio Design: solo audio work by Yakup Ramin Abdullayev.'
+    Game Audio Design: solo audio work by Yakup Ramin Abdullayev.'
 --- !u!1 &1095933201694683940
 GameObject:
   m_ObjectHideFlags: 0
@@ -2169,6 +2169,7 @@ RectTransform:
   - {fileID: 1586082154597959921}
   - {fileID: 1977192296058398027}
   - {fileID: 2110073550352874601}
+  - {fileID: 6842724784975104877}
   m_Father: {fileID: 1449258571185389337}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -2337,8 +2338,8 @@ MonoBehaviour:
     (Sky Den Games), Characters 3 (Hodaart), Cartoon Cars (OlyPoly), Boxes (PolyOne
     Studio).
 
-    Fonts: Archivo
-    (SIL OFL 1.1), Permanent Marker by Font Diner (Apache 2.0).'
+    Fonts: Archivo (SIL OFL 1.1), Permanent Marker by Font Diner (Apache
+    2.0).'
 --- !u!1 &3375918488862477979
 GameObject:
   m_ObjectHideFlags: 0
@@ -2695,7 +2696,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 699, y: -631.5}
-  m_SizeDelta: {x: 852, y: 135}
+  m_SizeDelta: {x: 852, y: 66}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &5920866403257465453
 CanvasRenderer:
@@ -3887,6 +3888,88 @@ MonoBehaviour:
     m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: be_a_hero_not_a_patriot, Freesound
+--- !u!1 &7573319625803281533
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6842724784975104877}
+  - component: {fileID: 3439955403562985696}
+  - component: {fileID: 3456535512650009229}
+  m_Layer: 5
+  m_Name: AI tools
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6842724784975104877
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7573319625803281533}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8058938058619845075}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 699, y: -702}
+  m_SizeDelta: {x: 852, y: 69}
+  m_Pivot: {x: 0, y: 1}
+--- !u!222 &3439955403562985696
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7573319625803281533}
+  m_CullTransparentMesh: 1
+--- !u!114 &3456535512650009229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7573319625803281533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.078431375, g: 0.078431375, b: 0.078431375, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 7e85b628e635aba4882b0d8e88259492, type: 3}
+    m_FontSize: 24
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 10
+    m_MaxSize: 40
+    m_Alignment: 0
+    m_AlignByGeometry: 0
+    m_RichText: 0
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 1
+    m_LineSpacing: 1
+  m_Text: 'AI: Claude (Anthropic), code and development help.
+
+    In-game customers:
+    qwen3.5:4b (Apache 2.0), run with Ollama.'
 --- !u!1 &7684302536331999721
 GameObject:
   m_ObjectHideFlags: 0

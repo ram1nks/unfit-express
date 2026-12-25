@@ -3,12 +3,14 @@
 A physics-driven, single-player logistics comedy game where a lone courier loads unstable packages into a delivery van and drives through a city with reactive pedestrians, traffic lights and police before time runs out.
 
 ## Team and courses
+**Team: Apex Deliveries**
+
 This one repository is submitted to two courses.
 
 | Course | Who | What is assessed |
 |---|---|---|
 | Game Design Studio | Team: Yakup Ramin Abdullayev and Ahmet Aydin | The game |
-| Game Audio Design | Solo: Yakup Ramin Abdullayev | The game's audio: sound design, own recordings, sourcing, editing, mixer and integration (sections 8 to 10) |
+| Game Audio Design | Solo: Yakup Ramin Abdullayev | The game's audio: sound design, own recordings, sourcing, editing, mixer and integration (sections 10 to 12) |
 
 The Game Audio Design teacher allowed this game to be reused. Ahmet Aydin's work belongs to Game Design Studio only.
 
@@ -30,18 +32,36 @@ In **Unfit Express**, you play as an overworked courier racing against the clock
 Load parcels at the depot → Drive to the customer (watching lights, speed, bumps and pedestrians) → Take the right parcel out of the van → Set it down by the customer and, if you like, chat → Read the receipt → Next day.
 
 ## 4. How to Run
-1. **Play the build:** [Download the Windows build (v1.0)](https://github.com/ram1nks/unfit-express/releases/download/v1.0/UnfitExpress.zip): add the download link. Unzip it and run the `.exe`; the game starts at the Main Menu.
-2. **Or open the project** in Unity **6000.3.19f1** and press **Play**.
+From a clean Windows 10 or 11 PC (64-bit). Unity is not needed to play.
 
-### Talking residents (local LLM)
-Customers are voiced by a language model that runs on your own computer. It is free, needs no key and works offline once downloaded.
-1. Install Ollama (about 2 GB).
-2. In a terminal run `ollama pull qwen3.5:4b` (about 3.3 GB).
-3. Keep Ollama running while you play. It listens on `http://127.0.0.1:11434`; if it is not already running, start it with `ollama serve`.
+1. Download [the Windows build (v1.0)](https://github.com/ram1nks/unfit-express/releases/download/v1.0/UnfitExpress.zip).
+2. Right-click the zip and choose **Extract All**. Do not run the game from inside the zip.
+3. To have the customers talk with AI, set up Ollama first (once per PC, needs internet):
+   1. Install Ollama from <https://ollama.com/download> (about 2 GB).
+   2. Open PowerShell and run `ollama pull qwen3.5:4b` (about 3.3 GB).
+   3. Leave Ollama running (its icon sits in the system tray). If it is not running, start it with `ollama serve`.
+4. Open the extracted folder and double-click the game's `.exe`. If Windows SmartScreen appears, choose **More info**, then **Run anyway**.
+5. The game starts at the Main Menu. **How to deliver** shows the rules and controls.
 
-Without Ollama the game still works: residents answer with a few prewritten lines. More in [`AI_RESIDENTS.md`](AI_RESIDENTS.md).
+**Without Ollama or the model** the game still plays to the end: customers answer with prewritten lines and the chat shows why.
 
-## 5. Controls
+To open the project instead: install Unity **6000.3.19f1**, add the folder in Unity Hub and press **Play**.
+
+## 5. The AI Feature
+| | |
+|---|---|
+| Where it runs | Locally, on the player's PC. No internet or API key once downloaded |
+| Model | `qwen3.5:4b` (Apache License 2.0), served by Ollama at `http://127.0.0.1:11434` |
+| What the player does | Delivers a parcel, or presses **T** next to a customer, and types in English |
+| What it changes | The customer's words and mood, an extra charge for a badly damaged parcel, and a fine for swearing |
+| What the code checks | Reply format, length (2 sentences, 200 characters), allowed moods, charge limits |
+| If it fails | A prewritten line is used; the game never waits on the model to keep running |
+
+More in [`AI_RESIDENTS.md`](AI_RESIDENTS.md).
+
+## 6. Unity Version and Packages
+Unity **6000.3.19f1** (Unity 6.3). Main packages: Universal Render Pipeline 17.3.0, Input System 1.19.0, Unity UI 2.0.0, Unity Recorder 5.1.8 (trailer only). The full list is in [`Packages/manifest.json`](Packages/manifest.json).
+## 7. Controls
 | Key | Action |
 |---|---|
 | W, A, S, D | Walk (on foot) / Drive and steer (in van) |
@@ -60,7 +80,7 @@ Without Ollama the game still works: residents answer with a few prewritten line
 
 Menus also work with the arrow keys or W/S, and with a gamepad's stick, D-pad and B (back). Driving and walking are keyboard and mouse only.
 
-## 6. Rules and Economy
+## 8. Rules and Economy
 
 ### Parcels and days
 | Parcel | Weight | Day one: customer, pay | Day two: customer, pay |
@@ -98,30 +118,30 @@ Menus also work with the arrow keys or W/S, and with a gamepad's stick, D-pad an
 ### Residents
 * Residents speak English only. A Turkish message gets a warning, a second one ends the chat (no fine).
 
-## 7. Scope
+## 9. Scope
 * **Playable size:** one city district (about 216×216 m) used on two days, with a loading depot, a road grid, traffic lights at 8 intersections, speed bumps, parked cars, 1 delivery van, 3 parcel types, 9 pedestrians, a police chase, a minimap, 6 delivery customers and two levels.
 * **Out of scope:** multiplayer, multiple playable vehicles, vehicle customization, dynamic weather and police path finding (the police car follows the van's trail).
 
-## 8. Audio Vision & Setup
+## 10. Audio Vision & Setup
 * **Audio Mixer (`Assets/Audio/GameAudioMixer.mixer`):** Configured with three groups: **Music**, **SFX**, and **Ambience**, routed through a centralized `AudioManager` singleton.
 * **What does the world sound like?**
   A lively, slightly exaggerated arcade city soundscape featuring engine hums, horns, urban background ambience, and clear physical impact cues for parcels and vehicles.
 * **What are the 3 most important sounds, and why?**
   1. **Police Siren:** Tells the player that a police car is coming and the van is about to be stopped.
-  2. **Box / Cargo Handling & Impact:** Confirms when packages are picked up, loaded, dropped, or taking damage without needing to look back.
+  2. **Box / Cargo Handling & Impact:** Tells the player when packages are picked up, loaded, dropped, or taking damage without needing to look back.
   3. **Vehicle Horn & Engine Loop:** Grounds the driving feel and directly connects player input to pedestrian panic reactions.
 * **How does sound help the player play? (Listening-only cues)**
   * **Off-Screen Alert:** Hearing the siren tells the player that a police car is coming for the van (suspicion above 60).
-  * **Cargo Feedback:** Crisp pickup/drop foley and scrape sounds confirm parcel handling and rough driving.
-  * **Delivery & Penalty Confirmation:** Distinct UI chimes confirm menu interactions, drop-offs, or fines without forcing the player to read HUD text mid-drive.
+  * **Cargo Feedback:** Crisp pickup/drop foley and scrape sounds report parcel handling and rough driving.
+  * **Delivery & Penalty Feedback:** Distinct UI chimes mark menu interactions, drop-offs, or fines without forcing the player to read HUD text mid-drive.
 
-## 9. Sound List
+## 11. Sound List
 | # | Sound | Category | Trigger | Where / When | Source | Why | Status |
 |---|---|---|---|---|---|---|---|
 | 1 | Van engine loop (`sfx_van_engine_loop_01.wav`) | SFX | Speed | While driving the delivery van (3D Mono, Loop, pitch by speed) | Freesound (`Lumamorph`, CC BY 4.0) | Conveys vehicle speed and acceleration | **Implemented** |
 | 2 | Vehicle horn (`sfx_van_horn_01.wav`) | SFX | Key press (`H` / LMB) | Player presses horn inside van (3D Mono) | Freesound (`14FValtrovaT`, CC BY-NC 3.0) | Alerts pedestrians and triggers flee behavior | **Implemented** |
 | 3 | Box pickup (`sfx_box_pickup_01.wav`) | Foley | Key press (`E`) | Picking up a parcel (3D Mono, pitch/vol variation) | Own recording (Yakup Ramin Abdullayev) | Gives weight and tactile feedback to lifting parcels | **Implemented** |
-| 4 | Box drop / load (`sfx_box_drop_01.wav`) | Foley | Key press (`E`) | Dropping, loading into van, or delivering cargo (3D Mono, pitch/vol variation) | Own recording (Yakup Ramin Abdullayev) | Confirms parcel placement and impact weight | **Implemented** |
+| 4 | Box drop / load (`sfx_box_drop_01.wav`) | Foley | Key press (`E`) | Dropping, loading into van, or delivering cargo (3D Mono, pitch/vol variation) | Own recording (Yakup Ramin Abdullayev) | Marks parcel placement and impact weight | **Implemented** |
 | 5 | Footsteps (`sfx_courier_footstep_01.wav`) | Foley | Movement | Courier walking/sprinting on foot (3D Mono, random pitch/vol) | Freesound (`audioninja001`) | Grounds character movement on asphalt/concrete | **Implemented** |
 | 6 | City street ambience (`amb_city_loop_01.wav`) | Ambience | Always on (2D Loop) | Outdoor city streets (2D Stereo, Streaming) | Freesound (`be_a_hero_not_a_patriot`) | Establishes lively urban background atmosphere | **Implemented** |
 | 7 | Manifest / UI click (`ui_menu_click_01.wav`) | UI | UI click | Opening/closing manifest (`Tab`/`M`) or menus (2D Stereo) | Freesound (`packsmithy`, CC BY 4.0) | Crisp interface interaction feedback | **Implemented** |
@@ -130,7 +150,7 @@ Menus also work with the arrow keys or W/S, and with a gamepad's stick, D-pad an
 | 10 | Van door (`sfx_van_door_01.wav`) | Foley | Key press (`F`) | Entering or exiting the delivery van (3D Mono) | Freesound (`YleArkisto`, CC BY 4.0) | Tactile mechanical feedback for boarding | **Implemented** |
 | 11 | Cargo damage knock (`sfx_cargo_scrape_01.wav`) | Foley | Collision / Speed | Parcels taking damage inside the van (3D Mono) | Freesound (`gusgus26`) | Warns player that the cargo behind them was hurt | **Implemented** |
 | 12 | Police siren (`sfx_police_siren_01.wav`) | SFX | Game state (police chase) | While the police chase the van, until the officer reaches it (Loop) | Freesound (`craigsmith`) | Warns the player that the police are coming | **Implemented** |
-| 13 | Pedestrian shout, man and woman (`voice_pedestrian_shout_01.wav`, `voice_pedestrianfemale_shout_01.wav`) | Voice / SFX | Distance (3D) | Pedestrian flees, hurries or is hit (3D Mono) | Freesound (`klankbeeld`, `thanvannispen`, CC BY 4.0) | Confirms the pedestrian noticed the van | **Implemented** |
+| 13 | Pedestrian shout, man and woman (`voice_pedestrian_shout_01.wav`, `voice_pedestrianfemale_shout_01.wav`) | Voice / SFX | Distance (3D) | Pedestrian flees, hurries or is hit (3D Mono) | Freesound (`klankbeeld`, `thanvannispen`, CC BY 4.0) | Shows that the pedestrian noticed the van | **Implemented** |
 | 14 | Warehouse ambience (`amb_warehouse_loop_01.wav`) | Ambience | Enter area | Inside loading depot area (2D Stereo, Loop) | Freesound (`caseymoura`, CC BY 3.0) | Distinguishes depot zone from open streets | **Implemented** |
 | 15 | Background music (`music_city_loop_01.wav`) | Music | Game start | Menu and delivery runs (2D Stereo, Loop) | Freesound (`Seth_Makes_Sounds`) | Maintains energetic, comedic pacing | **Implemented** |
 | 16 | Delivery success chime (`ui_delivery_chime_01.wav`) | UI | Delivery | Parcel delivered at a doorstep (2D Stereo) | Freesound (`Qvantor`) | Positive reward feedback for completed delivery | **Implemented** |
@@ -138,7 +158,7 @@ Menus also work with the arrow keys or W/S, and with a gamepad's stick, D-pad an
 
 All project sounds are 48 kHz / 16-bit WAV, peak -1 dB, named `category_object_action_01`.
 
-## 10. Credits & Licences
+## 12. Credits & Licences
 * **Game audio (Game Audio Design, and the audio work of the team project):** Yakup Ramin Abdullayev.
 * **UI, HUD & AI Residents (Game Design Studio):** designed and developed by Ahmet Aydin. The HUD, manifest and end screen build on first versions by Yakup Ramin Abdullayev.
   * **User interface:** Main menu, pause, How to deliver, settings (volume, mouse sensitivity, display and graphics), credits, delivery manifest with city map, and the end-of-run receipt, all in one shipping-label style. Includes the UI artwork and the `Tools > Unfit Express > Build UI` editor tool that generates the screens.
@@ -188,7 +208,7 @@ All 3D packs are free packs from the Unity Asset Store, used under the [Standard
 | Permanent Marker | Font Diner, Inc. | Apache License 2.0 |
 
 The UI artwork in `Assets/UI` was made for this project.
-## 11. Known Bugs and Limits
+## 13. Known Bugs and Limits
 * Hitting a kerb side-on counts as a crash and can damage the cargo.
 * The police car has no collision: it can pass through vehicles and objects.
 * The warning from suspicion 40 to 60 has no sound; the siren plays only during a chase.
@@ -198,8 +218,10 @@ The UI artwork in `Assets/UI` was made for this project.
 * `sfx_courier_footsteps_01.wav` is in the project but not used.
 * `Tools > Unfit Express > Place Residents` places only the day-one residents; do not run it on `PortoTransit_Level2`.
 
-## 12. Gameplay Video
-TODO: add the link to the gameplay video.
+## 14. AI Disclosure
+| AI tool | Used for |
+|---|---|
+| Claude (Anthropic) | Writing and editing C# scripts, debugging, UI tooling, editing and level-matching sound files, documentation |
+| `qwen3.5:4b` through Ollama | In the game only: the customers' replies, generated while you play |
 
-## 13. AI Disclosure
-This project was developed with AI assistance. Scripts that Claude helped to write are marked in their first lines, for example `// Written with Claude; edited by Ramin`. The residents' replies are generated while you play by a local model (`qwen3.5:4b` through Ollama).
+No other AI tools were used. Scripts written or changed with Claude say so in their first line, for example `// Written with Claude; edited by Ramin: van driving physics`.

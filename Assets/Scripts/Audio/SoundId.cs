@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Written with Claude; edited by Ramin: list of the game's sounds
 namespace UnfitExpress.Audio
 {
     public enum SoundId

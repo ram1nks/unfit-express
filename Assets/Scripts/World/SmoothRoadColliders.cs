@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Written with Claude; edited by Ramin: smooth road collision so the van does not snag
 using System.Collections.Generic;
 using UnityEngine;
 

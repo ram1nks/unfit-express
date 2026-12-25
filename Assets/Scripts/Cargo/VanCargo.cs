@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Written with Claude; edited by Ramin: van cargo slots, crash and speed bump damage
 using UnfitExpress.Audio;
 using UnfitExpress.Vehicles;
 using UnfitExpress.World;

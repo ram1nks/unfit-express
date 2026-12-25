@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Written with Claude; edited by Ramin: result of a run for the receipt
 // Edited with Claude and Ramin: added customer penalties to the Net Payout
 namespace UnfitExpress.Gameplay
 {

@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Written with Claude; edited by Ramin: police suspicion that fades over time
 using System;
 using UnityEngine;
 

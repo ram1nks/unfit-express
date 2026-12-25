@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin: shared trigger area logic
 using System;
 using UnityEngine;
 

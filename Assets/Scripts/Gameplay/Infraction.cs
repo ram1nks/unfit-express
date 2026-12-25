@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Written with Claude; edited by Ramin: traffic offences with fines and suspicion
 namespace UnfitExpress.Gameplay
 {
     public readonly struct Infraction

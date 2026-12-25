@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Written with Claude; edited by Ramin: glowing ring at the delivery point
 using UnityEngine;
 
 namespace UnfitExpress.World

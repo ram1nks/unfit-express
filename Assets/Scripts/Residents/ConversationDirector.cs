@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Edited with Claude by Ramin: chat rules, English only replies and hang-ups
 // Edited with Claude and Ramin: added damage and profanity penalties, moods and offline fallback
 using System;
 using System.Collections;

@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Written with Claude; edited by Ramin: run timer, money, fines and end of run
 // Edited with Claude and Ramin: added customer penalties to the score
 using System;
 using System.Collections.Generic;

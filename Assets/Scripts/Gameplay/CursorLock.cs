@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin: mouse cursor lock
 using UnityEngine;
 using UnityEngine.InputSystem;
 

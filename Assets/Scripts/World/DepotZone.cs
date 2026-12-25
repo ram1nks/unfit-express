@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin: depot ambience area
 using UnfitExpress.Audio;
 using UnityEngine;
 

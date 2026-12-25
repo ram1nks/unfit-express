@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Written with Claude; edited by Ramin: first end screen, restart and next day (screen later rebuilt by Ahmet)
 // Edited with Claude and Ramin: added customer penalty lines to the receipt
 using System.Collections;
 using System.Collections.Generic;

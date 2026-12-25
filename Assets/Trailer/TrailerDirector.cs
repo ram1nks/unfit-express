@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Written with Claude; edited by Ramin: scripted trailer shots
 #if UNITY_EDITOR
 using System;
 using System.Collections;

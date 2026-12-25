@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin: traffic light cycle
 using UnityEngine;
 
 namespace UnfitExpress.Traffic

@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Written with Claude; edited by Ramin: getting in and out, cargo list and delivery
 using UnfitExpress.Cargo;
 using UnfitExpress.Gameplay;
 using UnfitExpress.Player;

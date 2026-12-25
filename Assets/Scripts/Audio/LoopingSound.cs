@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin: looping sounds with pitch and volume control
 using UnityEngine;
 
 namespace UnfitExpress.Audio

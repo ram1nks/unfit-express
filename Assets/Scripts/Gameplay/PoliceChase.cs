@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Written with Claude; edited by Ramin: police chase, officer and ticket
 using System.Collections.Generic;
 using UnfitExpress.Vehicles;
 using UnityEngine;

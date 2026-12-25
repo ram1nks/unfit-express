@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Edited with Claude by Ramin: money reset when a new game starts
 using UnfitExpress.Gameplay;
 using UnityEngine;
 using UnityEngine.SceneManagement;

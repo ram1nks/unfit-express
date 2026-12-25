@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Edited with Claude by Ramin: English only instruction and resident prompt changes
 // Edited with Claude and Ramin: only parcel type and damage % are passed, and the reply is asked for as JSON
 using System.Text;
 using UnfitExpress.Cargo;

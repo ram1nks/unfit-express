@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Written with Claude; edited by Ramin: picking up, carrying and setting down parcels
 using UnfitExpress.Audio;
 using UnfitExpress.Gameplay;
 using UnfitExpress.Player;

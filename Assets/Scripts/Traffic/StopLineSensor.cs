@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin: detects running a red light
 using UnfitExpress.Gameplay;
 using UnfitExpress.Vehicles;
 using UnityEngine;

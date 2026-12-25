@@ -1,4 +1,4 @@
-// Written with Claude; edited by Ramin
+// Written with Claude; edited by Ramin: pedestrian walking, fleeing, being hit and shouting
 using System.Collections;
 using UnfitExpress.Audio;
 using UnfitExpress.Gameplay;

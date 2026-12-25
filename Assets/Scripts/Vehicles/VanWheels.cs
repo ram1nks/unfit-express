@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin: wheel turning and steering visuals
 using UnityEngine;
 
 namespace UnfitExpress.Vehicles

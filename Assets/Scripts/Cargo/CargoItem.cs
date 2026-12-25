@@ -1,3 +1,4 @@
+// Written with Claude; edited by Ramin: parcel types, weight, damage and states
 using System;
 using System.Collections.Generic;
 using UnfitExpress.World;
